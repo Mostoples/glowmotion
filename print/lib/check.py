@@ -28,7 +28,7 @@ def numbers():
     want = {"poster": z + [f"{h[k]['beta_blocker']['true_hrmax_above85_pct']:.1f}%" for k in ("adaptive", "adaptive_clinician_limit")] + [f"{L[i][m]*100:.1f}%" for i, m in ((0, "precision"), (0, "recall"), (-1, "precision"), (-1, "recall"))]
             + [f"{q['personal']['sensitivity']*100:.0f}%", f"{q['random_alerts']['sensitivity']*100:.0f}%", f"{q['personal']['auroc']:.2f} (" + "–".join(f"{v:.2f}" for v in q['personal']['auroc_ci']) + ")", f"{h['n']:,} virtual", f"{e['n_test']} virtual", f"{h['adaptive']['beta_blocker']['n']} virtual", f"{h['fixed_tempo_bpm']} BPM",
                "81.9%", "2.12×", "27 million", "1 in 300", "1.8 per 1,000", "64–76%", "100 Hz", "10–15 min", "85%", "SIMULATED", "INDONESIA", "INTRODUCTION", "OBJECTIVE/PURPOSE", "METHOD", "DATA & DISCUSSION", "CONCLUSION", "RECOMMENDATION", "REFERENCES"],
-            "brochure": z + ["81.9%", "2.12×", "27 million", "1 in 300", "100 Hz", "10–15 min", "220 g", "6 h", "64%", "76%", "85%", "119 ext 8", "0–39", "40–69", "70–100"]}
+            "brochure": z + ["81.9%", "2.12×", "27 million", "1 in 300", "10–15 min", "220 g", "64%", "76%", "85%", "119 ext 8", "0–39", "40–69", "70–100"]}
     bad = 0
     for k, w in want.items():
         flat = re.sub(r"\s", "", t[k]); m = [x for x in w if x.replace(" ", "") not in flat]; r = [x for x in ("7 per 1,000", "predicts relapse", "98%", "ECG") if x in t[k]]; bad += len(m) + len(r)

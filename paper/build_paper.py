@@ -1,5 +1,6 @@
 """Build GlowMotion_Full_Paper.docx and .pdf. Every result in the text is pulled from figures/data.json."""
 import json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); import team
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH as AL, WD_BREAK
@@ -108,10 +109,11 @@ TITLE = "GlowMotion: A Light Stick Rhythm Exergame with Smartwatch Monitoring an
 cen(TITLE.upper(), after=54)
 tb = d.add_table(1, 1); tb.alignment = WD_TABLE_ALIGNMENT.CENTER; c = tb.cell(0, 0); c.width = Cm(5); tb.rows[0].height = Cm(4.4); c.vertical_alignment = 1
 c._tc.get_or_add_tcPr().append(parse_xml(f'<w:tcBorders {nsdecls("w")}>' + "".join(f'<w:{e} w:val="dashed" w:sz="6" w:color="7A7590"/>' for e in ("top", "left", "bottom", "right")) + "</w:tcBorders>"))
-p = c.paragraphs[0]; p.alignment = AL.CENTER; p.add_run("[Institution Logo]").bold = True
+p = c.paragraphs[0]; p.alignment = AL.CENTER; (p.add_run().add_picture(str(team.logo), width=Cm(4)) if team.logo else setattr(p.add_run("[Institution Logo]"), "bold", True))
 cen("", after=30); cen("COMPILED BY", after=16)
-for i in range(1, 7): cen(f"[Author {i}{' / Team Leader' if i == 1 else ''}]", after=3)
-cen("", after=44); cen("[INSTITUTION NAME]", after=3); p = cen("2027")
+for n in team.cover(): cen(n, after=3)
+for _ in range(6 - len(team.cover())): cen("", after=3)   # keeps the cover layout
+cen("", after=44); cen(team.institution.upper() or "[INSTITUTION NAME]", after=3); p = cen("2027")
 # ---------------------------------------------------------------- body section with page numbers
 s2 = d.add_section(WD_SECTION.NEW_PAGE); page(s2); s2.footer.is_linked_to_previous = False
 fp = s2.footer.paragraphs[0]; fp.alignment = AL.CENTER; field(fp, "PAGE", "2")
@@ -219,7 +221,7 @@ def refline(k):
 for i, k in enumerate(order):
     p = d.add_paragraph(); p.paragraph_format.left_indent = Cm(1); p.paragraph_format.first_line_indent = Cm(-1); p.paragraph_format.space_after = Pt(4); p.paragraph_format.tab_stops.add_tab_stop(Cm(1)); p.add_run(f"[{i+1}]\t{refline(k)}")
 unused = set(REF) - set(order); print("references", len(order), "unused", unused); assert not unused
-cp = d.core_properties; cp.title = TITLE; cp.author = "[Author names]"; cp.subject = "AISEEF 2027 full paper"; cp.language = "en-GB"; cp.keywords = "schizophrenia; exergame; relapse prevention; digital biomarkers"; cp.comments = ""
+cp = d.core_properties; cp.title = TITLE; cp.author = cp.last_modified_by = ", ".join([team.leader, *team.members]) if team.leader else "[Author names]"; cp.subject = "AISEEF 2027 full paper"; cp.language = "en-GB"; cp.keywords = "schizophrenia; exergame; relapse prevention; digital biomarkers"; cp.comments = ""
 out = os.path.join(H, "GlowMotion_Full_Paper.docx"); d.save(out)
 import win32com.client as w
 W = w.DispatchEx("Word.Application"); W.Visible = False; W.DisplayAlerts = 0

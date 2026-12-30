@@ -1,4 +1,5 @@
-import json, html, os, re
+import json, html, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools')); import team
 from pathlib import Path
 from PIL import Image
 import qrsvg as _q

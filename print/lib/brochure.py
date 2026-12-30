@@ -32,13 +32,13 @@ def build(bleed=False):
       <div style="display:grid;grid-template-columns:34mm 1fr;gap:3mm;align-items:center;margin-top:-1mm">{pic('glimo_hero','width:34mm;max-height:44mm;object-fit:contain')}<div class="box" style="padding:3mm 3.5mm"><p class="s"><b>Hi, I’m Glimo.</b> Unfold me to see how it works.</p></div></div>
       <div class="foot"><p class="xs"><b>1</b> WHO fact sheet, Schizophrenia. <b>2</b> Robinson D, et al. Arch Gen Psychiatry 1999;56:241–7. <b>3</b> Cohen A, et al. Schizophrenia 2023;9:6.</p></div>"""
     back = f"""{lt('Try the rhythm', 17.5)}<div class="bar"></div>
-      <p style="margin-top:4mm">Play the browser version with arrow keys or touch. Calm mode is included.</p>
-      <div style="display:flex;gap:5mm;margin-top:5mm;align-items:center"><div style="width:39mm;box-shadow:0 0 0 .3mm #D9D2F0;border-radius:2mm;overflow:hidden">{qr(PLAY)}</div>
-      <div style="flex:1"><p><b>Play</b></p><p class="xs" style="margin-bottom:4mm">glowmotion-id<br>.web.app/play</p><div style="width:22mm;box-shadow:0 0 0 .3mm #D9D2F0;border-radius:1.5mm;overflow:hidden">{qr(SITE)}</div><p class="xs" style="margin-top:1mm">Project website</p></div></div>
-      <div class="box" style="margin-top:9mm"><p><b>Good to know</b></p><p class="s" style="margin-top:1mm">GlowMotion supports relapse prevention beside medication and psychiatric care. It does not diagnose, and it does not replace treatment.</p><p class="s" style="margin-top:2mm">In an emergency in Indonesia, call <b>119 ext 8</b>.</p></div>
-      <div style="margin-top:7mm"><p><b>What we know so far</b></p><p class="s" style="margin-top:1mm">Tested in simulation only, not yet with people. Adaptive tempo kept virtual players in the target heart-rate zone {A["in_zone_pct"]:.0f}% of the time, against {F["in_zone_pct"]:.0f}% at a fixed tempo. The Early-Warning Score was weak and is not ready to guide care.</p></div>
-      <div class="foot"><p class="s" style="line-height:1.75"><span class="ph">[Team Leader]</span> <span class="ph">[Members]</span><br><span class="ph">[Supervisor]</span> <span class="ph">[Institution]</span><br><span class="ph">[Email]</span></p>
-      <p class="xs" style="margin-top:3mm">8th AISEEF 2027 · 1–4 February 2027<br>Universitas Diponegoro, Semarang, Indonesia</p></div>"""
+      <p style="margin-top:4mm"><b>Two games in your browser:</b> dance with coach Nara, or light up a city in Neon Run. Arrow keys or touch. Calm mode is included.</p>
+      <div style="display:flex;gap:5mm;margin-top:4mm;align-items:center"><div style="width:39mm;box-shadow:0 0 0 .3mm #D9D2F0;border-radius:2mm;overflow:hidden">{qr(PLAY)}</div>
+      <div style="flex:1"><p><b>Play</b></p><p class="xs" style="margin-bottom:2mm">glowmotion-id<br>.web.app/play<br>and /run</p><div style="width:18mm;box-shadow:0 0 0 .3mm #D9D2F0;border-radius:1.5mm;overflow:hidden">{qr(SITE)}</div><p class="xs" style="margin-top:1mm">Project website</p></div></div>
+      <div class="box" style="margin-top:5mm"><p><b>Good to know</b></p><p class="s" style="margin-top:1mm">GlowMotion supports relapse prevention beside medication and psychiatric care. It does not diagnose, and it does not replace treatment.</p><p class="s" style="margin-top:2mm">In an emergency in Indonesia, call <b>119 ext 8</b>.</p></div>
+      <div style="margin-top:4mm"><p><b>What we know so far</b></p><p class="s" style="margin-top:1mm">Tested in simulation only, not yet with people. Adaptive tempo kept virtual players in the target heart-rate zone {A["in_zone_pct"]:.0f}% of the time, against {F["in_zone_pct"]:.0f}% at a fixed tempo. The Early-Warning Score was weak and is not ready to guide care.</p></div>
+      <div class="foot"><p class="s" style="{"font-size:8.4pt;line-height:1.32" if team.leader else "line-height:1.75"}">{team.names()}<br>{team.span(team.supervisor,"Supervisor")}{", " if team.supervisor and team.institution else " "}{team.span(team.institution,"Institution")}<br>{team.span(team.email,"Email")}</p>
+      <p class="xs" style="margin-top:2mm">8th AISEEF 2027 · 1–4 February 2027<br>Universitas Diponegoro, Semarang, Indonesia</p></div>"""
     front = f"""<img src="{logol}" style="width:62mm;display:block;margin-left:-1mm">
       <div style="position:absolute;left:0;right:0;top:27mm;height:123mm;display:flex;justify-content:center">{pic('stick_hero','height:123mm')}</div>
       <div class="foot">{lt('Move with<br>the light.', 28)}<p style="margin-top:3.5mm;color:#E6E0FA;font-weight:600">A light stick rhythm exergame with smartwatch monitoring and AI assistant for relapse prevention in schizophrenia</p></div>"""
@@ -48,7 +48,7 @@ def build(bleed=False):
       <p style="margin-top:2mm">The motion controller of the game. Swing left, up, right or down as each note lands.</p>
       <div class="stage" style="{NIGHT};height:130mm">{pic('stick_hero','height:123mm')}
        <div class="co" style="left:4mm;top:14mm">Light tube<i>cues every beat</i></div><div class="co" style="right:4mm;top:56mm">One button<i>start and pause</i></div><div class="co" style="left:4mm;top:82mm">Ribbed grip<i>vibration cue</i></div><div class="co" style="right:4mm;top:109mm">Dock<i>charging stand</i></div></div>
-      {li('6-axis motion sensor read at <b>100 Hz</b>','<b>10–15 min</b> sessions, target 3 per week','Design targets: 220 g, 6 h battery')}"""
+      {li('<b>Two light sticks</b>, one in each hand','<b>10–15 min</b> sessions, target 3 per week','Made light: design target 220 g')}"""
     in2 = f"""{num(2,'Measure','#5A3BE0')}{lt('Smartwatch', 16.5)}
       <p style="margin-top:2mm">A commercial watch monitors four digital biomarkers during play and daily life.</p>
       <div class="stage" style="background:#DCD5F5;height:81mm">{pic('watch','height:75mm;max-width:74mm;object-fit:contain')}</div>

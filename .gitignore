@@ -25,3 +25,6 @@ print/assets/logo_*
 # Internal notes and files with personal metadata
 SPEC.md
 *.docx
+
+# Team details (they appear only in the finished documents)
+team.json

@@ -9,7 +9,7 @@ LINES=[
 "A smartwatch tracks digital biomarkers, and the tempo follows.",
 "With consent, Glimo, our AI, shares what differs from your usual.",
 "Dignity, evidence, privacy, a human in the loop.",
-"Today: a concept, a playable demo, and simulations.",
+"Today: a concept, two playable demos, and simulations.",
 "Next: an ethics-approved pilot.",
 "Move with us."]
 async def one(i,t):
@@ -20,7 +20,9 @@ async def one(i,t):
             elif ch['type']=='WordBoundary': w.append([ch['offset']/1e7,(ch['offset']+ch['duration'])/1e7,ch['text']])
     subprocess.run(['ffmpeg','-y','-v','error','-i',str(A/f'vo{i}.mp3'),'-ar','48000','-ac','1',str(A/f'vo{i}.wav')],check=True)
     return dict(text=t,words=w)
-r=[asyncio.run(one(i,t)) for i,t in enumerate(LINES)]
+ONLY=[int(x) for x in sys.argv[3].split(',')] if len(sys.argv)>3 else range(len(LINES))   # optional: line numbers to redo, others stay as they are
+old=json.load(open(A/'vo.json')) if len(sys.argv)>3 else None
+r=[asyncio.run(one(i,t)) if i in ONLY else old[i] for i,t in enumerate(LINES)]
 json.dump(r,open(A/'vo.json','w'),indent=1)
 print('words',sum(len(t.replace(':','').split()) for t in LINES),'speech',sum(x['words'][-1][1]-x['words'][0][0] for x in r))
 for x in r: print(round(x['words'][0][0],2),round(x['words'][-1][1],2),x['text'])

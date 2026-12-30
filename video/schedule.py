@@ -18,5 +18,6 @@ for i,c in enumerate(cues):
 for i,x in enumerate(out): print(round(x['start'],2),round(x['end'],2),'gap',round((out[i+1]['start'] if i+1<len(out) else 30)-x['end'],2),x['text'])
 json.dump(out,open(A/'vo_schedule.json','w'),indent=1); json.dump(cues,open(A.parent/'src/assets/cues.json','w'))
 f=lambda t:'00:00:%02d,%03d'%(int(t),round(t%1*1000)%1000)
-open(A.parent/'GlowMotion_CompanyProfile.srt','w',encoding='utf8').write('\n'.join(f'{i+1}\n{f(a)} --> {f(b)}\n{t}\n' for i,(a,b,t) in enumerate(cues)))
+import sys
+open(sys.argv[1] if len(sys.argv)>1 else A.parent/'GlowMotion_CompanyProfile.srt','w',encoding='utf8').write('\n'.join(f'{i+1}\n{f(a)} --> {f(b)}\n{t}\n' for i,(a,b,t) in enumerate(cues)))
 for c in cues: print('%.2f %.2f %d cps'%(c[0],c[1],len(c[2])/(c[1]-c[0])),c[2])

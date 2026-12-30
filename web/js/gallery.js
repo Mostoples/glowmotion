@@ -36,11 +36,11 @@ export const GALLERY = [
   "alt": "Three hundred small lights standing on dark water, about one third of them bright, in front of the lit controller"
  },
  {
-  "src": "render_stick_exploded.webp",
+  "src": "render_stick_hero.webp",
   "wide": false,
   "fit": true,
-  "cap": "Inside the controller",
-  "alt": "Render of the exploded GlowStick Controller"
+  "cap": "GlowStick Controller",
+  "alt": "Render of the GlowStick Controller standing in its charging dock"
  },
  {
   "src": "render_keychain.webp",

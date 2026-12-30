@@ -92,9 +92,9 @@ ol{{list-style:none}}
  <div style="font-weight:700;font-size:44pt;line-height:1.16;margin-top:2.5mm;text-wrap:balance">A Light Stick Rhythm Exergame with Smartwatch Monitoring and AI Assistant for Relapse Prevention in Schizophrenia</div>
 </div>
 <div class="p" id="ev" style="left:649mm;top:14mm;width:178mm;height:204mm;background:#fff;padding:0;text-align:center">
- <div style="height:112mm;display:flex;align-items:center;justify-content:center"><img src="{(PRINT/'assets/logo_aiseef.svg').as_uri()}" style="width:148mm" data-logo="AISEEF"></div>
- <div style="margin:0 12mm;border-top:.7mm solid #D9D2F0;padding-top:6mm;font-size:28pt;line-height:1.62;text-align:left;font-weight:600">
- <span class="ph">[Team Leader]</span> <span class="ph">[Members]</span><br><span class="ph">[Supervisor]</span><br><span class="ph">[Institution]</span><br><span class="ph">[Email]</span></div></div>
+ <div style="height:{94 if team.leader else 112}mm;display:flex;align-items:center;justify-content:center"><img src="{(PRINT/'assets/logo_aiseef.svg').as_uri()}" style="width:148mm" data-logo="AISEEF"></div>
+ <div style="margin:0 12mm;border-top:.7mm solid #D9D2F0;padding-top:{4 if team.leader else 6}mm;font-size:{25 if team.leader else 28}pt;line-height:{1.26 if team.leader else 1.62};text-align:left;font-weight:600">
+ {team.names()}<br>{team.span(team.supervisor,"Supervisor")}<br>{team.span(team.institution,"Institution")}<br>{team.span(team.email,"Email")}</div></div>
 
 <!-- ROW 2 -->
 <div class="p" id="intro" style="left:14mm;top:226mm;width:240mm;height:440mm">

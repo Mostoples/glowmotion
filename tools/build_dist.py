@@ -22,6 +22,9 @@ if "--interim" in sys.argv:   # temporary release: videos shown as coming soon
     t,a=re.subn(r'<video[^>]*poster="([^"]+)"[^>]*>.*?</video>',r'<img src="\1" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit">',t)
     t,b=re.subn(r"<figcaption>(Showreel|Company profile)</figcaption>",r"<figcaption>\1 (coming soon)</figcaption>",t)
     assert (a,b)==(2,2),(a,b); h.write_text(t,"utf8")
+import team   # sits next to this file
+h=D/"index.html"; t=h.read_text("utf8"); ph="[Team Leader], [Team Members], [Supervisor], [Institution], [Contact Email]"; assert ph in t
+if team.site(): h.write_text(t.replace(ph,team.site()),"utf8")
 bad=0
 for h in D.rglob("*.html"):
     for u in re.findall(r'(?:src|href|poster)="([^"#?]+)',h.read_text("utf8")):

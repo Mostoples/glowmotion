@@ -36,7 +36,7 @@ Dignity, evidence, privacy, a human in the loop.
 
 10
 00:00:21,530 --> 00:00:25,430
-Today: a concept, a playable demo, and simulations.
+Today: a concept, two playable demos, and simulations.
 
 11
 00:00:25,470 --> 00:00:27,960

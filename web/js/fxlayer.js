@@ -86,7 +86,7 @@ export function mountFx({ reduced, audio, ambience }) {
       const was = act, first = act < 0; u = nu; act = Math.min(7, Math.floor(u)); const l = u - act, mid = [innerWidth / 2, innerHeight * .4], wide = innerWidth > innerHeight;
       if (act !== was && !first && !onday()) { scan(); if (ACTS[act] !== 'understand') boom('open', { s: .36 }); }
       const slide = act === 1 ? (l < .23 ? 0 : l < .46 ? 1 : l < .68 ? 2 : 3) : 0, key = act + ':' + slide; if (key !== head && l > .05 | act === 0) { head = key; holo(act === 1 ? $$('#problem .slide')[slide].firstElementChild : $('#' + ACTS[act] + ' h1,#' + ACTS[act] + ' h2')); if (act === 5) boom('impact', { s: .7, at: [innerWidth * (wide ? .24 : .5), innerHeight * (wide ? .5 : .2)], power: 1.7, k: 1.1, gap: 400 }); }
-      const ex = state(u).explode; if (ex > .3) wasOpen = true; else if (wasOpen && ex < .03) { wasOpen = false; if (u > 2.9 && u < 3.2) { lastBoom = 0; boom('impact', { s: .8, at: mid, power: 1.8, k: 1.3 }); } }
+      const ex = u > 2.35 && u < 2.95 ? 1 : 0; if (ex > .3) wasOpen = true; else if (wasOpen && ex < .03) { wasOpen = false; if (u > 2.9 && u < 3.2) { lastBoom = 0; boom('impact', { s: .8, at: mid, power: 1.8, k: 1.3 }); } }
       if (!woke && act === 0 && l > .5) { woke = true; boom('impact', { s: .62, k: 1.1 }); } else if (woke && u < .15) woke = false;
       F.split = F.split < .004 ? 0 : F.split * Math.exp(-dt * 6.5); for (const w of waves) w.a += dt; while (waves.length && waves[0].a > 1.7) waves.shift();
       for (let i = 0; i < 3; i++) { const w = waves[i]; F.rings[i][0] = w ? 1.5 + w.a * 19 : 0; F.rings[i][1] = w ? w.k * smooth(0, .3, w.a) * (1 - clamp(w.a / 1.7)) ** 1.6 : 0; }

@@ -19,8 +19,8 @@ GAL = [
     ('watch', False, 'Smartwatch', 'Render of the rounded rectangular smartwatch showing 96 BPM'),
     ('scene_glimo_dark', True, 'Glimo at night', 'Night scene render of Glimo with a lit GlowStick Controller'),
     ('world_lights', True, 'Three hundred lights', 'Three hundred small lights standing on dark water, about one third of them bright, in front of the lit controller'),
-    ('stick_exploded', False, 'Inside the controller', 'Render of the exploded GlowStick Controller'),
-    (('keychain', 'stick_hero'), False, ('Glimo keychain', 'GlowStick Controller'), ('Render of the Glimo keychain', 'Render of the controller in its charging dock')),
+    ('stick_hero', False, 'GlowStick Controller', 'Render of the GlowStick Controller standing in its charging dock'),
+    ('keychain', False, 'Glimo keychain', 'Render of the Glimo keychain'),
     ('world_dawn', True, 'Dawn', 'The controller floating in front of the rising sun inside a monumental open stone ring'),
 ]
 def webp(src, dst, box, q):

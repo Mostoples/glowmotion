@@ -32,6 +32,7 @@ The project is under active development, so the code here can be ahead of the li
 | `3d/` | Mascot and product models, renders, printable STL and 3MF files, print guide |
 | `print/` | Poster, brochure, stickers and keychain |
 | `video/` | Showreel, company profile and vertical cut |
+| `tools/` | Build scripts. Copy `team.example.json` to `team.json`, fill it in and run `python tools/fill_team.py` |
 | `brand/` | Logo, colours, fonts and the shared effects engine |
 
 ## Run it locally
