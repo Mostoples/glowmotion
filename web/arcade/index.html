@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GlowMotion Arcade: ten light stick games</title>
+<meta name="description" content="Ten rhythm games for two light sticks in four themes, from electric neon to white and quiet Zen. Part of the GlowMotion project.">
+<meta name="theme-color" content="#070414"><link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/Unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/arcade.css">
+<script type="importmap">{"imports":{"three":"../play/vendor/three/build/three.module.min.js","three/addons/":"../play/vendor/three/jsm/"}}</script>
+</head>
+<body data-screen="home" data-theme="neon">
+<canvas id="gl" aria-hidden="true"></canvas>
+<header id="tools">
+  <button id="b-calm" class="chip" aria-pressed="false" title="Calm mode: soft sound, no shake"><i></i><span>Full</span></button>
+  <button id="b-mute" class="ico" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+  <button id="b-full" class="ico" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="b-pause" class="ico" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+</header>
+<main>
+<section id="s-home" class="screen on">
+  <div class="hero"><h1><small>GlowMotion</small>Arcade</h1><p>Ten games for two light sticks. Pick a mood, and every game changes with it.</p>
+    <div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div></div>
+  <div class="grid" id="grid"></div>
+  <nav class="foot" aria-label="Site"><a href="../">GlowMotion home</a><a href="../play/">Dance with Nara</a><a href="../run/">Neon Run</a><a href="../app/">Companion app</a><span>Heart rate is simulated in this demo.</span></nav>
+</section>
+<section id="s-intro" class="screen"><div class="card" id="intro"></div></section>
+<section id="s-pause" class="screen"><div class="card slim"><h2>Paused</h2><p>Take the time you need.</p><div class="col"><button class="btn main" id="p-resume">Continue</button><button class="btn" id="p-restart">Start again</button><button class="btn" id="p-home" data-fx="close">All games</button></div></div></section>
+<section id="s-end" class="screen"><div class="card" id="end"></div></section>
+</main>
+<div id="hud" hidden>
+  <div id="hr" aria-label="Simulated heart rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/></svg><b>72</b><span>simulated</span></div>
+  <div id="score"><b>0</b><div id="time"><i></i></div><span id="combo"></span></div>
+  <div id="say" role="status" aria-live="polite"><b></b><span></span></div>
+</div>
+<div id="count" aria-hidden="true"></div><div id="words" aria-hidden="true"></div>
+<div id="fail" class="card" hidden><h2>This page needs WebGL 2</h2><p>Please open it in a recent version of Chrome, Edge, Firefox or Safari.</p><a class="btn main" href="../">GlowMotion home</a></div>
+<noscript>GlowMotion Arcade needs JavaScript and WebGL 2.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

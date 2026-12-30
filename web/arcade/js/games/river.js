@@ -1,0 +1,38 @@
+import { THREE, clamp, lerp } from '../kit.js';
+// River of Light: steer a paper boat between lotus lights and under arches.
+const cx = (s) => Math.sin(s * .055) * 3.2 + Math.sin(s * .023 + 1) * 2.4;
+export default {
+  id: 'river', seed: 5, bpm: 100, bars: 30, near: .32,
+  sky: `void sky(vec2 p,inout float tone,inout vec3 acc){ //nogrid //nosun
+     tone=.35+.5*smoothstep(-.1,.9,p.y); float d=length(p-vec2(.35,.45)); acc.z+=smoothstep(.17,.155,d)*.7+exp(-d*4.)*.35; for(int i=0;i<3;i++){float f=float(i); float m=fb(vec2(p.x*(.9+f*.5)+f*7.+uT*.004*(f+1.),f))*(.75-.12*f)-.02-f*.12; tone=mix(tone,.32-f*.1,smoothstep(.012,-.012,p.y-m)); acc.x+=ln(p.y-m,.008)*.28;} }`,
+  make(k) {
+    const SP = 3.5, items = [], boat = new THREE.Group(); let s = 0, bx = 0, tilt = 0, got = 0, wy = 0; k.stage.add(boat);
+    const wmat = new THREE.ShaderMaterial({ uniforms: { ...k.U, uS: { value: 0 } }, vertexShader: 'varying vec3 w; void main(){w=position; vec3 p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}', fragmentShader: `varying vec3 w; uniform float uT,uS,uL,uE; uniform vec3 lo,hi,a1,a2,a3; float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);} float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+      void main(){ float z=w.y+uS, dist=clamp(w.y/75.,0.,1.); float c=sin(z*.055)*3.2+sin(z*.023+1.)*2.4; float x=w.x-c; float a=ns(vec2(x*.8+uT*.2,z*.35)),b=ns(vec2(x*2.+a*2.,z*1.1-uT*.5)); float edge=smoothstep(5.1,4.6,abs(x)); vec3 k;
+      if(uL>.5){ float rake=sin(x*5.+sin(z*.16)*1.2)*.5+.5; k=mix(vec3(.93,.93,.905),vec3(.985,.98,.965),rake); k=mix(vec3(.985,.98,.97),mix(k,a1,.10),edge); k=mix(k,vec3(.55,.58,.58),smoothstep(.09,.0,abs(abs(x)-4.85))*.5); k=mix(k,hi,dist*dist); }
+      else { k=mix(lo*.7,mix(lo,hi,.55),(.35+.3*b)*edge); k+=a1*smoothstep(.55,1.,b)*edge*.2; k+=a2*smoothstep(.1,0.,abs(abs(x)-4.85))*.8; k+=a3*smoothstep(.75,.98,ns(vec2(x*3.,z*2.-uT)))*edge*.16*(.4+uE); k=mix(k,mix(lo,hi,.4),dist*dist); }
+      gl_FragColor=vec4(k,1.);
+      #include <colorspace_fragment>
+      }` });
+    const water = k.mesh(new THREE.PlaneGeometry(90, 90, 1, 1).translate(0, 38, 0), wmat); water.rotation.x = -Math.PI / 2; 
+    const hull = new THREE.Shape(); hull.moveTo(-.75, .35); hull.lineTo(-.42, -.25); hull.lineTo(.42, -.25); hull.lineTo(.75, .35); hull.closePath(); const hg = new THREE.ExtrudeGeometry(hull, { depth: 2.8, steps: 10, bevelEnabled: false }); hg.translate(0, .3, -1.4); const pa = hg.attributes.position; for (let i = 0; i < pa.count; i++) { const z = pa.getZ(i); const u = Math.abs(z) / 1.4, m = z > 0 ? Math.sqrt(1 - u * u * .8) : Math.sqrt(Math.max(.004, 1 - u * u)); pa.setX(i, pa.getX(i) * m * 1.15); pa.setY(i, pa.getY(i) + u * u * u * .42); } hg.computeVertexNormals(); k.mesh(hg, k.mat(2, .08, { side: 2 }), boat);
+    k.H.forEach((h) => { h.free = true; const t = k.sticks[h.i]; boat.add(t); t.scale.setScalar(.36); t.position.set(h.i ? .55 : -.55, .42, .1); t.rotation.set(0, 0, h.i ? -.35 : .35); t.visible = !(k.one && !h.i); }); const wake = [k.glow(0, 4, .22, boat)]; wake[0].position.y = .5; wake[0].material.depthTest = false; wake[0].renderOrder = -1;
+    const cone = new THREE.InstancedMesh(new THREE.ConeGeometry(.9, 3.4, 6).translate(0, 1.7, 0), k.mat('base', 0), 90), rock = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), k.mat('base', .05), 60), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), Z = new THREE.Vector3(); if (!k.th.light) for (const m of [cone, rock]) m.material.uniforms.c.value.multiplyScalar(.34); for (const m of [cone, rock]) { m.frustumCulled = false; k.stage.add(m); }
+    const pet = new THREE.SphereGeometry(.34, 8, 6); pet.scale(.45, 1, .3); pet.translate(0, .3, 0);
+    const lotus = (at, off, c) => { const g = new THREE.Group(), mt = k.mat(c, .4); for (let r = 0; r < 2; r++) for (let i = 0; i < 7; i++) { const p = k.mesh(pet, mt, g); p.rotation.set(0, 0, 0); p.rotation.order = 'YXZ'; p.rotation.y = i / 7 * 6.283 + r * .45; p.rotation.x = .95 - r * .5; } const gl = k.glow(c, 2.6, .6, g); gl.position.y = .4; k.stage.add(g); items.push({ g, at, off, c, k: 'lotus', mt }); };
+    const arch = (at, off) => { const g = new THREE.Group(), m = k.mesh(new THREE.TorusGeometry(1.75, .09, 10, 40, Math.PI), k.mat(1, .6), g), m2 = k.mesh(new THREE.TorusGeometry(1.95, .05, 8, 40, Math.PI), k.mat(2, .5), g); k.stage.add(g); items.push({ g, at, off, c: 1, k: 'arch', mt: m.material }); };
+    const place = (at) => { if (at < 5 || at > k.song.beats - 2) return; if (at % 16 === 0) arch(at, Math.sin(at) * 2.2); else if (at % 16 > 1 && at % 16 !== 15 && (at % 2 === 0 || !k.ease && at % 8 < 4)) lotus(at, Math.sin(at * .42) * 2.9, at % 3); };
+    for (let a = 5; a < 14; a++) place(a);
+    return {
+      beat(b) { if (b === 0) k.say('Guide the boat', k.solo ? 'Slide left and right' : 'Slide to steer'); if (b === 10) k.say(''); place(b + 14); },
+      step(dt) {
+        s = k.beat * SP; const c = cx(s), h = k.H[k.one ? 1 : k.lead]; const two = k.pts.size > 1 ? clamp((k.H[1].y - k.H[0].y) / 4, -1, 1) * 3.6 : clamp(h.x / (k.W * .78), -1, 1) * 3.6, ob = bx; bx = lerp(bx, two, 1 - Math.exp(-dt * 6)); if (dt) tilt = lerp(tilt, clamp((bx - ob) / dt * .09, -.5, .5), .15); wy = Math.sin(k.U.uT.value * 1.6) * .06; boat.position.set(c + bx, wy, 0); boat.rotation.set(Math.sin(k.U.uT.value * 1.1) * .03, -tilt * .9 - (cx(s + 1) - c) * .5, -tilt); wmat.uniforms.uS.value = s;
+        const far = k.tall ? 1.45 : 1; k.campos.set(c + bx * .55, 4.1 * far, 7.6 * far); k.look.set(cx(s + 9) * .6 + (c + bx * .55) * .4, .7, -9);
+        for (let i = 0; i < 90; i++) { const zz = Math.floor(s / 1.6) * 1.6 + i * .8 - 9, id = Math.round(zz / .8), sd = id % 2 ? 1 : -1, r = Math.abs(Math.sin(id * 12.9898) * 43758.5) % 1; P.set(cx(zz) + sd * (7.2 + r * 6), -.1, -(zz - s)); const e = clamp((66 - (zz - s)) / 14); Z.set(.7 + r, (.6 + r * 1.2) * e, .7 + r); M.compose(P, Q, Z); cone.setMatrixAt(i, M); if (i < 60) { const r2 = (r * 7.7) % 1, z2 = Math.floor(s / 2.4) * 2.4 + i * 1.2 - 9, j = Math.round(z2 / 1.2), q = Math.abs(Math.sin(j * 78.233) * 43758.5) % 1; P.set(cx(z2) + (j % 2 ? 1 : -1) * (5.1 + q * .5), 0, -(z2 - s)); Z.setScalar((.2 + q * .45) * clamp((66 - (z2 - s)) / 14)); Z.y *= .6; M.compose(P, Q, Z); rock.setMatrixAt(i, M); } } cone.instanceMatrix.needsUpdate = rock.instanceMatrix.needsUpdate = true;
+        for (let i = items.length - 1; i >= 0; i--) { const o = items[i], z = o.at * SP - s; o.g.position.set(cx(o.at * SP) + o.off, o.k === 'lotus' ? .1 + Math.sin(k.U.uT.value * 2 + o.at) * .06 : 0, -z); o.g.scale.setScalar(clamp((62 - z) / 10)); if (o.k === 'lotus') o.g.rotation.y += dt * .5; if (!o.done && z < .2) { o.done = 1; const dx = Math.abs(cx(o.at * SP) + o.off - boat.position.x), lim = o.k === 'arch' ? 1.75 : 1.25; if (dx < lim) { got++; k.good(clamp((boat.position.x - k.cam.position.x) * .9, -k.W * .8, k.W * .8), -k.HH * .3, dx < lim * .6 ? 1 : .8, o.c, { deg: o.at, word: o.k === 'arch', n: 16 }); k.burst(boat.position.clone().add(new THREE.Vector3(0, .8, 0)), o.c, 20, 5, .3); o.mt.uniforms.g.value = .3; if (o.k === 'lotus') o.fly = 1; else k.big(); } else k.miss(0, 0); } if (o.fly) { o.g.position.y += (o.fly += dt * 6) - 1; o.g.scale.multiplyScalar(clamp(2 - o.fly / 3)); } if (z < -9) { k.stage.remove(o.g); items.splice(i, 1); } }
+      },
+      auto(dt) { const o = items.find((i) => !i.done); if (o) { const h = k.H[1], tx = clamp((cx(o.at * SP) + o.off - cx(o.at * SP)) / 3.6, -1, 1) * k.W * .78; k.move(1, h.tx + clamp(tx - h.tx, -8 * dt, 8 * dt), 0); } },
+      stat: () => ['Lights gathered', got],
+    };
+  },
+};
