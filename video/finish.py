@@ -1,16 +1,17 @@
 """Mux, web versions, posters, and technical QA. python finish.py"""
 import subprocess as sp,pathlib,json,re,sys,numpy as np
-V=pathlib.Path(__file__).parent; J=dict(showreel=('GlowMotion_Showreel',29.3),showreel_tall=('GlowMotion_Showreel_Vertical',29.3),profile=('GlowMotion_CompanyProfile',29.6))
+V=pathlib.Path(__file__).parent; OUT=V/'build/out'; OUT.mkdir(parents=True,exist_ok=True)  # new files land here; swap them in after the checks
+J=dict(showreel=('GlowMotion_Showreel',29.3),showreel_tall=('GlowMotion_Showreel_Vertical',29.3),profile=('GlowMotion_CompanyProfile',29.6))
 C=['-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-color_range','tv']
 run=lambda *a:sp.run(['ffmpeg','-y','-v','error',*map(str,a)],check=True)
 LUM='--lum' in sys.argv; sys.argv=[a for a in sys.argv if a!='--lum']
 for k,(n,pt) in J.items():
     if sys.argv[1:] and k not in sys.argv[1:]: continue
-    src,wav=V/f'build/{k}.mp4',V/f"audio/{k.split('_')[0]}_mix.wav"; out=V/f'{n}.mp4'; web=V/f'{n}_web.mp4'
+    src,wav=V/f'build/{k}.mp4',V/f"audio/{k.split('_')[0]}_mix.wav"; out=OUT/f'{n}.mp4'; web=OUT/f'{n}_web.mp4'
     if not LUM: run('-i',src,'-i',wav,'-map','0:v','-map','1:a','-frames:v',900,'-c:v','libx264','-preset','slow','-crf',17,'-pix_fmt','yuv420p','-r',30,*C,'-c:a','aac','-b:a','320k','-ar',48000,'-t','30','-movflags','+faststart',out)
     if not LUM: run('-i',src,'-i',wav,'-map','0:v','-map','1:a','-frames:v',900,'-c:v','libx264','-preset','slow','-crf',22,'-maxrate','2800k','-bufsize','5600k','-pix_fmt','yuv420p','-r',30,*C,'-c:a','aac','-b:a','192k','-ar',48000,'-t','30','-movflags','+faststart',web)
     if LUM: out=src
-    else: run('-ss',pt,'-i',out,'-frames:v',1,'-q:v',2,V/f'{n}_poster.jpg')
+    else: run('-ss',pt,'-i',out,'-frames:v',1,'-q:v',2,OUT/f'{n}_poster.jpg')
     for f in(() if LUM else (out,web)):
         p=json.loads(sp.run(['ffprobe','-v','error','-count_frames','-show_format','-show_streams','-of','json',str(f)],capture_output=True,text=True).stdout)
         v,a=p['streams'];e=sp.run(['ffmpeg','-hide_banner','-nostats','-i',str(f),'-af','ebur128=peak=true','-vf','blackdetect=d=0.05:pix_th=0.03,freezedetect=n=-70dB:d=0.3','-f','null','-'],capture_output=True,text=True).stderr

@@ -28,7 +28,7 @@
 <div class=ly id=val><div class="d v" style="top:170px">Dignity</div><div class="d v" style="top:330px">Evidence</div><div class="d v" style="top:490px">Privacy</div><div class="d v" style="top:650px">A human in the loop</div></div>
 <div class=ly id=where><div class="d t" data-s>Where we are today</div>
 <div class=st style="left:120px"><div class=p><img src=assets/system.png style="position:absolute;height:340px;left:60px;top:14px"></div><b>Concept</b><u>Controller, dock and watch</u></div>
-<div class=st style="left:548px"><div class=p><canvas id=g2 style="position:absolute;height:366px;left:-127px"></canvas></div><b>Playable demo</b><u>In your browser</u></div>
+<div class=st style="left:548px"><div class=p><canvas id=g2 style="position:absolute;width:396px;height:223px;top:-14px"></canvas><canvas id=g3 style="position:absolute;width:396px;height:223px;top:186px"></canvas><i style="position:absolute;left:0;top:183px;width:100%;height:3px;background:#fffaf6"></i></div><b>Two playable demos</b><u style="top:496px">In your browser</u></div>
 <div class=st style="left:976px"><div class=p><svg viewBox="0 0 396 366" width=396 height=366><path id=hr d="" fill=none stroke="#4FE3FF" stroke-width=7 stroke-linecap=round /><rect x=0 y=120 width=396 height=84 fill="#FF4FA3" opacity=.24 /><text x=32 y=104 fill="#ffd3e8" font-size=26 font-weight=600 font-family="Plus Jakarta Sans">Target zone</text></svg></div><b>Simulations</b><u>No people involved</u></div>
 <div class="st n" style="left:1404px"><div class=p style="display:flex;align-items:center;justify-content:center"><div class=d style="font-size:64px">Next</div></div><b>Ethics-approved pilot</b><u style="top:496px">Not started yet</u></div>
 <div class=src>GlowMotion supports care. It never replaces treatment.</div></div>
@@ -96,7 +96,7 @@ window.seek=async t=>{t=Math.min(t,29.99);tl.seek(t+1e-4,false);const on=(a,b)=>
     const i=pick(t),[n,a]=seq[i],d=DISS[n];
     if(d&&t<a+d)await F.mixed(t+1e-4,shots[seq[i-1][0]],shots[n],E.s(P(t,a,a+d)));
     else await F.render(t+1e-4,tt=>shots[seq[pick(tt)][0]](tt),(FAST.find(f=>t>=f[0]&&t<=f[1])||[0,0,1])[2])}
-  if(on(T.w-.1,T.e+.2))await frame($('#g2'),FOOT.A,Math.round((t-T.w)*30)%125);
+  if(on(T.w-.1,T.e+.2)){const n=Math.round(Math.max(0,t-22.6)*30);await frame($('#g2'),FOOT.A,n);await frame($('#g3'),FOOT.B_calm,n)}
   const c=cues.find(c=>t>=c[0]&&t<c[1]),b=$('#sub');show(b,!!c);if(c)b.textContent=c[2];
 };
 window.film=F;for(const t of[0,8,10,12,16,17.5,20,24,28.5])await window.seek(t);window.ready=true;

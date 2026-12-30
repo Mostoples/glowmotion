@@ -9,7 +9,7 @@ def showreel():
     k=kick();cl=clap();h1=hat(70);h2=hat(16,15,.3);sh=shaker(); kt=[]
     for b in range(16):
         t0=b*bar; root,ch=F[prog[b]]
-        full= 2<=b<9; groove=b in(6,7,8)
+        full= 2<=b<9; groove=b in(5,6,7,8)
         # drums
         if full or b in(11,):
             for q in range(4): DR.add(t0+q*B,k,.95); kt.append(t0+q*B)
@@ -143,19 +143,23 @@ def showreel_sfx(B,bar,ir,big):
     move(7.05,4*bar,.55);land(4*bar,1.05)
     # the closed controller leaves its dock (soft contact, then air) while the camera orbits; then the crowd answers each beat
     move(4*bar-.02,4*bar+.45,.22,True);S.add(4*bar+.30,undock(40),.34);W.add(4*bar+.30,undock(40),.12);S.add(4*bar+.35,hum(1.35,92.5),.12);S.add(4*bar+.9,whoosh(1.1,61),.20)
-    move(5*bar-.36,5*bar+.02,.40,True);land(5*bar,.8)
-    for i in range(4):
-        t=5*bar+i*B; W.add(t+.02,crowd_wave(90+i),.30);S.add(t+.02,crowd_wave(90+i),.16);land(t,.30,50)
-        for j,m in enumerate((66,73,78)): W.add(t+.03+j*.02,pan(bell(mtof(m+12),1.3,.5),(-.7,.7,0)[j]),.035)
+    move(5*bar-.38,5*bar,.40,True);land(5*bar,.7)
+    for i in range(4): W.add(5*bar+i*B+.03,crowd_wave(90+i),.26);S.add(5*bar+i*B+.03,crowd_wave(90+i),.13)     # the crowd answers every swing
     # four swings on four beats, panned with the picture: left, up, right, down
     for i,pans in enumerate((((.0,-.95),),((-.95,-.35),(.95,.35)),((.0,.95),),((-.4,-.95),(.4,.95)))):
         for h,(a,b) in enumerate(pans):
             n=int(.36*SR);p=np.arange(n)/n; w=bp(np.random.default_rng(70+i*3+h).standard_normal(n),(350+60*h)+3600*np.sin(np.pi*p)**2,.4)*np.sin(np.pi*p**.75)**3; q=((a+(b-a)*p)+1)*np.pi/4
-            x=np.stack([w*np.cos(q),w*np.sin(q)])*(1.25 if len(pans)==1 else .95); S.add(6*bar+i*B-.20,x,.62);W.add(6*bar+i*B-.20,x,.2)
-    S.add(6*bar-.30,reverse_cym(.3),.18)
-    move(7*bar-.30,7*bar,.46);land(7*bar,.9)
-    for i in range(8): S.add(7*bar+i*B,pan(bell(mtof((78,81,85,81,78,73,76,78)[i]+12),.5,.5),(-.6,-.2,.2,.6)[i%4]),.10)
-    move(8*bar-.16,8*bar+.30,.34,True);land(8*bar+.05,.6)
+            x=np.stack([w*np.cos(q),w*np.sin(q)])*(1.25 if len(pans)==1 else .95); S.add(5*bar+i*B-.20,x,.62);W.add(5*bar+i*B-.20,x,.2)
+    S.add(5*bar-.30,reverse_cym(.3),.16)
+    # game one: hits with the coach, a push, a pull-back
+    move(6*bar-.30,6*bar,.46);land(6*bar,.9)
+    for i in range(6): S.add(6*bar+i*B,pan(bell(mtof((78,81,85,81,78,73)[i]+12),.5,.5),(-.6,-.2,.2,.6)[i%4]),.10)
+    move(6.5*bar-.2,6.5*bar+.2,.30,True);land(6.5*bar+.02,.45)
+    # game two: dive in, two beats of lane, the drop on bar 8, the train passing left to right
+    move(7.5*bar-.28,7.5*bar,.46);land(7.5*bar,.8);S.add(8*bar-.9,riser(.88,64,110),.26);S.add(8*bar-.5,reverse_cym(.48,65),.20)
+    S.add(8*bar,braam(46.25,1.5,1900),.30);W.add(8*bar,braam(46.25,1.5,1900),.12);land(8*bar,1.1,40);move(8*bar,8*bar+.7,.22,True)
+    n=int(1.2*SR);p=np.arange(n)/n;v=np.sin(np.pi*p)**2;tr=(bp(np.random.default_rng(66).standard_normal(n),900-420*p,.3)+.5*lp(np.random.default_rng(67).standard_normal(n),160))*v*(1+.35*np.sin(2*np.pi*13*p*1.2));g=p*np.pi/2
+    S.add(8.5*bar-.25,np.stack([tr*np.cos(g),tr*np.sin(g)]),.34)
     # watch: the air opens up, close-mic heartbeat (mono, dry) at about 96 BPM, and into the pulse wave
     move(9*bar-.32,9*bar,.44);land(9*bar,.55,42);S.add(9*bar+.02,tap(),.34)
     h=lubdub()

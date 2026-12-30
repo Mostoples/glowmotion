@@ -9,7 +9,7 @@ html.tall,.tall body{width:1080px;height:1920px}
 .bm{display:flex;gap:26px;align-items:center;font-size:44px;font-weight:700;height:84px}.bm i{width:18px;height:18px;border-radius:9px}
 #end{position:absolute;inset:0;visibility:hidden}#end::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,7,26,.80),rgba(10,7,26,.58) 38%,transparent 62%)}.tall #end::before{background:linear-gradient(180deg,rgba(10,7,26,.72),rgba(10,7,26,.45) 32%,transparent 48%,transparent 74%,rgba(10,7,26,.7))}#end img{position:absolute;left:112px;top:290px;width:900px}#end .d{position:absolute;left:120px;top:560px;font-size:58px}#end .u{position:absolute;left:120px;top:672px;font-size:44px;font-weight:700}#end .n{position:absolute;left:120px;bottom:92px;font-size:28px;font-weight:600;color:#e2dcf4}
 .tall .tx{left:76px;width:930px;bottom:330px}.tall .tx .d{font-size:112px}.tall .tx .cap{font-size:46px;width:860px}.tall .tx.top,.tall .tx.r{left:76px;top:230px;bottom:auto}.tall .tx.xl .d{font-size:148px}.tall .tx.part .d{font-size:92px}.tall .tx.dir .d{font-size:210px}.tall .tx.c{left:0;width:1080px;top:50%;bottom:auto}.tall .tx.top.bmk{top:auto;bottom:320px}.tall .tx.c .d{font-size:56px}
-.tall .note{right:auto;left:76px;bottom:250px;font-size:34px;width:900px}.tall .bm{font-size:54px;height:92px}
+.tx.two{width:1100px}.two .d{font-size:112px!important;white-space:nowrap}.tall .two .d{font-size:104px!important}.tall .tx.gb{top:250px;bottom:auto}.tall .note{right:auto;left:76px;bottom:250px;font-size:34px;width:900px}.tall .bm{font-size:54px;height:92px}
 .tall #end img{left:90px;top:250px;width:900px}.tall #end .d{left:96px;top:510px;font-size:62px}.tall #end .u{left:96px;top:620px;font-size:54px}.tall #end .n{left:96px;bottom:160px;font-size:34px;width:880px}
 </style>
 <canvas id=out></canvas><div id=txt></div>
@@ -26,14 +26,15 @@ const B=60/128,b=n=>n*4*B,F=await film($('#out'),W,H,TALL?1.25:1.25);if(Q.has('q
 
 // ---- typography -------------------------------------------------------------------------------------------------------
 // [in, out, class, heading, caption, note]
+const GA=b(6.5),GB=b(7.5); // the dance game pulls back to the ring; Neon Run starts
 const TX=[
  [1.95,3.0,'c','One light.'],
  [b(2)+.12,5.25,'xl','Your move.'],
  [b(3)+.1,7.06,'top','GlowStick<br>Controller','The handheld motion controller of the game.'],
- [b(4)+.55,b(5)-.22,'xl','Swing it.'],
- [b(5)+.1,b(6)-.2,'xl','Feel<br>the beat.'],
- [b(6),b(6)+B-.09,'dir d0','Left'],[b(6)+B,b(6)+2*B-.09,'dir d1','Up'],[b(6)+2*B,b(6)+3*B-.09,'dir d2','Right'],[b(6)+3*B,b(7)-.12,'dir d3','Down'],
- [b(8)+.12,b(9)-.34,'','Move.','Swing on the beat. The tempo adapts to your heart rate.'],
+ [b(4)+.42,b(5)-.2,'xl two','Swing it.<br>Feel the beat.'],
+ [b(5),b(5)+B-.09,'dir d0','Left'],[b(5)+B,b(5)+2*B-.09,'dir d1','Up'],[b(5)+2*B,b(5)+3*B-.09,'dir d2','Right'],[b(5)+3*B,b(6)-.12,'dir d3','Down'],
+ [GA+.12,GB-.26,'mv','Move.','Swing on the beat. The tempo adapts to your heart rate.'],
+ [GB+.2,b(9)-.36,'gb','Neon Run','Same swings. Run, and light up the city.'],
  [b(9)+.1,b(10)-.42,'top','Measure.','A smartwatch reads your digital biomarkers.','Simulated data'],
  [b(10)+.28,b(11)-.22,'top bmk','','','Simulated data'],
  [b(11)+.1,b(12)-.40,'r top','Understand.','Glimo, your AI assistant, shows how this week differs from your own usual.','A conversation starter, not a diagnosis.'],
@@ -89,26 +90,32 @@ function shot(t){
     const dd=lmix(d,.42,into),tt=mix3(T,tube,E.o(into)),k=1-into;
     return{u:.9,pulse,ov:{light:mix(1.25,.20,E.s(into)),warm:0,wake:1,form:0,ring:1,dawn:.13,mist:.6,exposure:1.05,dim:1},hook:yes,cam:()=>lens({...orbit(tt,[mix(-.1,.12,v)*k,mix(.035,.02,a)*k,1],dd),fov:mix(fv,40,into),near:.02,shift:[-.17*Math.min(1,Math.max(0,a))*k,0]},mix(1.25,1,into),[0,-.10*Math.min(1,Math.max(0,a))*k])};
   }
-  // 3. Out of the tube light: the closed controller rises from its dock while the camera orbits and climbs. Then the crowd answers.
-  if(t<b(6)){
-    const q=(t-b(4))/B,o1=E.back(P(q,-.05,1.1)),up=E.io(P(q,.35,3.4)),x=E.io(P(q,3.35,4.35)),q2=q-4,pn=[0,1,2,3].reduce((s,j)=>Math.max(s,punch(t,b(5)+j*B)),0)*(q2>-.35?1:0),out=E.i(P(q2,3.62,4));
-    const ans=q2<0?0:Math.exp(-(q2%1)*2.4)*(1-Math.exp(-(q2%1)*14));
-    return{u:.9,pulse:q2>-.2?1:.6,bp:q,ov:{light:mix(mix(.20,1.2,E.s(P(q,.1,1.2))),1.35+.25*ans,x),warm:0,wake:mix(1,1.25,x),s1:0,form:0,ring:1,dawn:.13,mist:.6,exposure:1.05,dim:mix(1,1.55+.45*ans,x),lift:0},
+  // 3. Out of the tube light: the closed controller rises from its dock while the camera orbits and climbs, then pulls back into the swing stage.
+  if(t<b(5)){
+    const q=(t-b(4))/B,o1=E.back(P(q,-.05,1.1)),up=E.io(P(q,.3,3.0)),x=E.io(P(q,3.15,4));
+    return{u:.9,pulse:.8,bp:q,ov:{light:mix(.20,1.2,E.s(P(q,.1,1.2))),warm:0,wake:1,s1:0,form:0,ring:1,dawn:.13,mist:.6,exposure:1.05,dim:1,lift:0},
       hook:o=>{yes(o);o.stick.position.y+=3.4*up;o.stick.rotateY(-.6*up);o.stickM()},
-      cam:o=>{const c=wp(o.stick,0,1.55,0),h=wp(o.stick,0,2.0,0),an=mix(-1.25,.42,E.ss(P(q,-.2,4.2))),near=mix3(h,[c[0],c[1]-.6*up,c[2]],Math.min(1,Math.max(0,o1))),d1=lmix(.42*1.9,TALL?17.5:15.5,o1)*(1+.05*Math.max(0,q-1));
-        const A=orbit(near,[Math.sin(an),mix(.02,-.10,up),Math.cos(an)],d1),B2=[mix(-11,-7,P(q2,0,4)),3.6+.25*q2,TALL?47:43],T2=[-1.5,6.2,0],z2=1-.13*pn-.035*Math.max(0,q2);
-        const p=mix3(A.p,mix3(T2,B2,z2),x),T=mix3(near,T2,x);return lens({p:mix3(p,mix3(T,p,.55),out),t:T,fov:mix(32,36,x),near:.02,roll:.05*Math.sin(P(q,0,4)*Math.PI),shift:[-.15*Math.min(1,Math.max(0,o1))*(1-out),0]},1.3,[0,mix(-.02,.03,x)])}};
+      cam:o=>{const c=wp(o.stick,0,1.55,0),h=wp(o.stick,0,2.0,0),an=mix(-1.25,.30,E.ss(P(q,-.2,3.9))),near=mix3(h,[c[0],c[1]-.6*up,c[2]],Math.min(1,Math.max(0,o1)));
+        const A=orbit(near,[Math.sin(an),mix(.02,-.10,up),Math.cos(an)],lmix(.80,TALL?17.5:15.5,o1)*(1+.05*Math.max(0,q-1))),Z=orbit([0,5.9,20],[.02,-.03,1],TALL?26:22.5);
+        return lens({p:mix3(A.p,Z.p,x),t:mix3(near,Z.t,x),fov:mix(32,34,x),near:.02,roll:.05*Math.sin(P(q,0,4)*Math.PI),shift:[-.15*Math.min(1,Math.max(0,o1))*(1-x),0]},mix(1.3,1.9,x),[0,-.02*(1-x)])}};
   }
   // 4. Two hands, four swings: left, up together, right, down together. The camera snaps in on the beat and breathes out between.
-  if(t<b(7)){
-    const q=(t-b(6))/B,i=clamp(Math.floor(q+.3),0,3),pn=[0,1,2,3].reduce((s,j)=>Math.max(s,punch(t,b(6)+j*B)),0),L=[[-1,0],[0,1],[1,0],[0,-1]][i],x=E.crash(P(t,b(7)-.30,b(7)));
-    return{u:3.5,pulse:.5,bp:2*(q+4),ov:{light:1.1,warm:0,wake:1,ring:1,dawn:.12,exposure:1,mist:.6,fog:.8},hook:o=>{yes(o);o.dock.visible=false;hold(o.stick,hand(q,0));o.stickM()},after:o=>{o.stick2.visible=true;hold(o.stick2,hand(q,1));o.trail.visible=false;ribbons(o.stick.parent,q)},cam:()=>lens({...orbit(mix3([L[0]*pn*1.5,5.9+L[1]*pn*.9,20],[0,TALL?12.6:11.3,-2],E.i(x)),[.02,-.03*(1-x),1],lmix((TALL?26:22.5)-5.6*pn,TALL?24:20.4,x)),fov:34,roll:L[0]*pn*-.075,shift:[0,0]},mix(1.9,1.55,x),[0,0])};
+  if(t<b(6)){
+    const q=(t-b(5))/B,i=clamp(Math.floor(q+.3),0,3),pn=[0,1,2,3].reduce((s,j)=>Math.max(s,punch(t,b(5)+j*B)),0),L=[[-1,0],[0,1],[1,0],[0,-1]][i],x=E.crash(P(t,b(6)-.30,b(6)));
+    return{u:3.5,pulse:.95,bp:2*(q+4),ov:{light:1.1,warm:0,wake:1.15,dim:1.25,ring:1,dawn:.12,exposure:1,mist:.6,fog:.8},hook:o=>{yes(o);o.dock.visible=false;hold(o.stick,hand(q,0));o.stickM()},after:o=>{o.stick2.visible=true;hold(o.stick2,hand(q,1));o.trail.visible=false;ribbons(o.stick.parent,q)},cam:()=>lens({...orbit(mix3([L[0]*pn*1.5,5.9+L[1]*pn*.9,20],[0,TALL?12.6:11.3,-2],E.i(x)),[.02,-.03*(1-x),1],lmix((TALL?26:22.5)-5.6*pn,TALL?24:20.4,x)),fov:34,roll:L[0]*pn*-.075,shift:[0,0]},mix(1.9,1.55,x),[0,0])};
   }
-  // 5. The game: fills the frame, then the pull-back shows it as a screen in the ring above the crowd.
+  // 5. Two games. The dance game fills the frame, the camera pushes in on the coach, then pulls back: it is a screen in the ring above the sea.
+  //    A dive into that screen opens Neon Run: the old lane, the drop (on the beat of bar 8), the train.
   if(t<b(9)){
-    const p=P(t,b(7),b(8)),k=E.back(P(t,b(8)-.16,b(8)+.42)),y=TALL?12.6:11.3,full=SH/2/Math.tan(16*Math.PI/180),x=E.crash(P(t,b(9)-.32,b(9)));screen.visible=true;screen.material.uniforms.s.value=gameB&&t>=b(8)?gameB.t:game.t;screen.material.uniforms.r.value=.001+.5*Math.min(1,Math.max(0,k));
-    const d0=full*.985*(1-.09*p),d1=(TALL?47:43)*(1-.05*P(t,b(8)+.4,b(9)-.3)),d=lmix(lmix(d0,d1,k),3,x);
-    return{u:4.0,pulse,ov:{light:.6,warm:0,wake:1,ring:1,dawn:.15,watch:0,swing:0,back:1,exposure:1,mist:.6,dim:1},hook:noStick,cam:()=>{const c={...orbit(mix3([0,y,-2],[0,y-2.6,-2],Math.min(1,Math.max(0,k))*(1-x)),[.16*k*(1-x),.02*k*(1-x),1],d),fov:32,shift:[-.13*Math.max(0,k)*(1-x),0]};if(TALL){c.shift=[0,.10*Math.max(0,k)*(1-x)]}return c}};
+    const y=TALL?12.6:11.3,full=SH/2/Math.tan(16*Math.PI/180),m=screen.material.uniforms,B_=gameB&&t>=GB;screen.visible=true;m.s.value=B_?gameB.t:game.t;
+    const st={u:4.0,pulse,ov:{light:.6,warm:0,wake:1,ring:1,dawn:.15,watch:0,swing:0,back:1,exposure:1,mist:.6,dim:1},hook:noStick};
+    if(!B_){
+      const k=E.back(P(t,GA-.2,GA+.36)),k1=Math.min(1,Math.max(0,k)),p=E.s(P(t,b(6),GA-.1)),x=gameB?E.crash(P(t,GB-.28,GB)):E.crash(P(t,b(9)-.32,b(9)));m.r.value=.001+.5*k1;m.g.value=mix(1,.22,E.s(P(t,GB-.34,GB-.06)));
+      const d=lmix(lmix(full*.985*(1-.24*p),(TALL?54:32.5)*(1-.05*P(t,GA+.36,GB-.28)),k),3,x),ty=mix(y+(TALL?1.6:.9)*p,y-(TALL?2.6:2.3),k1);
+      return{...st,cam:()=>{const c={...orbit(mix3([0,ty,-2],[0,y,-2],E.o(x)),[.16*k*(1-x),.02*k*(1-x),1],d),fov:32,shift:[-.13*Math.max(0,k)*(1-x),0]};if(TALL)c.shift=[0,.06*Math.max(0,k)*(1-x)];return c}};
+    }
+    const q=(t-GB)/B,x=E.crash(P(t,b(9)-.32,b(9))),z=q<2?mix(1,.88,P(q,0,2)):q<4?mix(.74,1,E.o(P(q,2,3.7))):mix(1,.86,P(q,4,6)),op=E.o(P(t,GB,GB+.26));m.r.value=.001;m.g.value=mix(.22,.9,E.s(P(t,GB,GB+.5)))*mix(1,.18,E.s(P(t,b(9)-.4,b(9)-.06)));
+    return{...st,cam:()=>({...orbit([0,y-(TALL?1.2:.6)*(1-z)*4+3.2*E.s(P(t,b(9)-.5,b(9)-.1)),-2],[0,0,1],lmix(lmix(5,full*.985*z,op),3,x)),fov:32})};
   }
   // 6. The watch: close, quiet, one heartbeat at a time. Then into the pulse wave and out in the app.
   if(t<b(10)){
@@ -145,10 +152,10 @@ function shot(t){
   return{u:.9,pulse:pulse*(1-P(t,28.5,29.8)),ov:{light:1.25,warm:0,wake:mix(1.5,1,x),form:0,ring:1,dawn:mix(.10,.36,E.s(x)),mist:mix(.12,.5,x),fog:mix(.22,.6,x),exposure:mix(1.32,1.02,x),dim:mix(2.1,.7,x)},hook:o=>{yes(o);const s=4.6;o.stick.position.x+=s;o.stick.position.z-=34;o.dock.position.x+=s;o.dock.position.z-=34;o.stickM()},cam:()=>{const X=TALL?4.6*E.s(x):0;return lens({p:[pth[0]+X,pth[1],pth[2]-push],t:[tg[0]+X,tg[1],tg[2]],fov:32,near:.05},1.35,[0,-.10*x])}};
 }
 // sub-frames per picture: only the fast moves get motion blur
-const FAST=[[3.28,3.78,30],[3.78,3.95,10],[b(3)-.34,b(3)+.3,12],[7.02,7.75,20],[7.75,8.1,8],[b(5)-.35,b(5)+.2,14],[b(6)-.2,b(6),12],[b(6),b(7),7],[b(7)-.32,b(7)+.04,22],[b(8)-.18,b(8)+.45,10],[b(9)-.34,b(9)+.42,22],[b(10)-.42,b(10)+.46,22],[b(11)-.26,b(11)+.44,22],[b(12)-.4,b(12)+.6,22],[24.5,25.6,14],[b(14)-.37,b(14)+.3,24]];
+const FAST=[[3.28,3.78,30],[3.78,3.95,10],[b(3)-.34,b(3)+.3,12],[7.02,7.75,20],[7.75,8.1,8],[b(5)-.42,b(5)+.05,12],[b(5)+.05,b(6)-.3,7],[b(6)-.32,b(6)+.04,22],[GA-.22,GA+.38,10],[GB-.3,GB+.28,20],[b(9)-.34,b(9)+.42,22],[b(10)-.42,b(10)+.46,22],[b(11)-.26,b(11)+.44,22],[b(12)-.4,b(12)+.6,22],[24.5,25.6,14],[b(14)-.37,b(14)+.3,24]];
 window.seek=async t=>{
   t=Math.min(t,29.99);tl.seek(t+1e-4,false);
-  if(gameB&&t>=b(8)-.02&&t<b(9)+.02)await gameB.at(Math.round(Math.max(0,t-b(8))*30));else if(t>=b(7)-.02&&t<b(9)+.02)await game.at(Math.round(Math.max(0,t-b(7))*30));
+  if(t>=b(6)-.05&&t<b(9)+.05){await game.at(Math.min(gameB?84:124,Math.floor(Math.max(0,t-b(6))*30+.01)));if(gameB)await gameB.at(Math.min(94,Math.floor(Math.max(0,t-GB)*30+.01)))}
   await F.render(t+1e-4,shot,(FAST.find(f=>t>=f[0]&&t<=f[1])||[0,0,1])[2]);
 };
 window.film=F;for(const t of[1,9,14,17.5,21.5,23])await window.seek(t);window.ready=true;
