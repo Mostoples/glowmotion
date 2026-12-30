@@ -1,0 +1,4 @@
+READY 2026-12-30
+Passed: node tests 12/12; e2e ui, touch, miss, auto, calmauto; audio full -13.7 LUFS / -0.9 dBTP, calm -15.1 / -2.6; whole-picture luminance changes 0 per second.
+Open: small patches reach 5 changes per second in drops (target 2, WCAG limit 6). Not tested on real phones, gamepads or by ear.
+Needs beside it: ../vendor/three and links ../ and ../play/.

@@ -36,7 +36,9 @@ Options: One hand (one stick, same maximum score), Seated (counts slightly less 
 
 ## Safety
 Same rules as web/play: question about heart-rate-lowering medicine, optional clinician limit (stay below), easing above 76%, cool-down walk above 85% or the limit. Answers stay in memory only. Scores and settings are in localStorage.
-Luminance (`tests/flash.py`): at most 2 opposing changes per second for the whole picture. Small patches (2.5% of the picture) reach up to 5 where bright objects move past; that is under the three-flash limit of WCAG 2.3.1 but above the project's target of 2. Calm stays at or below 2 in 98% of patches.
+Luminance (`tests/flash.py`, two drops, the lane and calm): no opposing changes of 10% for the whole picture. Small patches (2.5% of the picture) reach up to 5 per second where bright objects move past; about 30% of patches go above 2 during a drop. That is under the three-flash limit of WCAG 2.3.1 but above the project target of 2. Calm stays at or below 2 in 98% of patches.
 
 ## Tests
-`node --test tests/` (road, fairness, scoring, heart rate). With the server running: `python tests/e2e.py ui|touch|auto|calmauto`, `python tests/audio.py full|calm`, `python tests/flash.py 57 11`, `python tests/shot.py`, `python tests/runner.py`.
+`node --test tests/` (road, fairness, scoring, heart rate). With the server running: `python tests/e2e.py ui|touch|auto|calmauto|miss`, `python tests/audio.py full|calm`, `python tests/flash.py 57 11`, `python tests/shot.py`, `python tests/runner.py`.
+
+Glimo (`assets/glimo.mesh`) is baked from `3d/export/glimo.glb` with `python tests/make_glimo.py`; run it again when the model changes.
