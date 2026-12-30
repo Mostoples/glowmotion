@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GlowMotion: Neon Run</title>
+<meta name="description" content="Run to the beat and bring light to the city. A rhythm run with two light sticks, part of the GlowMotion project.">
+<meta name="theme-color" content="#0A0718"><link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/Unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/run.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="stage"><canvas id="gl" aria-hidden="true"></canvas></div>
+<div id="veil" aria-hidden="true"></div>
+
+<header id="tools">
+  <button id="b-calm" class="chip" aria-pressed="false" title="Calm mode: gentle speed, soft music, no shake"><i></i><span>Full</span></button>
+  <button id="b-mute" class="ico" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+  <button id="b-pause" class="ico" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+</header>
+
+<main>
+<section id="s-load" class="screen on"><div class="load"><h1><small>GlowMotion</small>Neon Run</h1><div class="bar"><i id="loadbar"></i></div><p id="loadmsg">Waking the city</p></div></section>
+
+<section id="s-home" class="screen home">
+  <div class="lock"><img src="assets/mark-light.svg" alt="" width="44" height="44"><h1><small>GlowMotion</small>Neon Run</h1><p>Run on the beat. Every step brings light back to the city.</p>
+    <div class="go"><button class="btn main" data-go="full" data-fx="open">Start the run<em>2 min</em></button><button class="btn" data-go="tutorial">Learn the moves<em>25 s</em></button><button class="btn" data-go="endless">Endless</button></div>
+    <div class="opts"><button class="tog" data-opt="oneHand" role="switch" aria-checked="false">One hand</button><button class="tog" data-opt="seated" role="switch" aria-checked="false">Seated</button><button class="lnk" data-show="setup">Heart rate setup</button><button class="lnk" data-show="settings">Settings</button></div>
+    <p class="best" id="best"></p></div>
+  <nav class="foot" aria-label="Site"><a href="../">GlowMotion home</a><a href="../play/">Rhythm game</a><span>Heart rate and HRV are simulated in this demo.</span></nav>
+</section>
+
+<section id="s-setup" class="screen"><div class="card">
+  <h2>Before you run</h2><p id="fromapp" class="note" hidden></p>
+  <div class="q"><b id="lbl-med">Do you take medicine that lowers heart rate?</b><p>For example a beta blocker.</p><div class="seg" role="radiogroup" aria-labelledby="lbl-med"><button role="radio" data-med="no" data-fx="none" aria-checked="false">No</button><button role="radio" data-med="yes" data-fx="none" aria-checked="false">Yes</button><button role="radio" data-med="unsure" data-fx="none" aria-checked="false">Not sure</button></div></div>
+  <label class="q row"><span><b>Limit set by my clinician</b><p>Optional. The heart rate to stay below, 70 to 200 BPM.</p></span><input id="limit" type="number" min="70" max="200" inputmode="numeric" data-fx="none"></label>
+  <label class="q row"><span><b>Age</b><p>Optional. Used for the heart rate zone and not saved.</p></span><input id="age" type="number" min="10" max="100" inputmode="numeric" data-fx="none"></label>
+  <p id="planline" class="note" aria-live="polite"></p><div class="acts"><button class="btn main" id="setup-go">Continue</button><button class="btn" data-show="home" data-fx="close">Back</button></div></div></section>
+
+<section id="s-settings" class="screen"><div class="card">
+  <h2>Settings</h2>
+  <label class="q row"><b>Volume</b><input id="vol" type="range" min="0" max="100" data-fx="none"></label>
+  <div class="q"><b id="lbl-q">Graphics</b><div class="seg" role="radiogroup" aria-labelledby="lbl-q"><button role="radio" data-q="auto">Auto</button><button role="radio" data-q="high">High</button><button role="radio" data-q="medium">Medium</button><button role="radio" data-q="low">Light</button></div></div>
+  <div class="q"><b>Phone as light stick</b><p id="motionmsg">Hold the phone and swing it. One phone moves both sticks on screen; it does not sense two hands.</p><button class="btn sm" id="b-motion">Connect motion</button></div>
+  <div class="q"><b>Timing check</b><p id="calmsg">Press Space or tap with the click, eight times. Helps with Bluetooth sound.</p><div class="acts"><button class="btn sm" id="b-cal" data-fx="none">Start check</button><output id="calout"></output></div></div>
+  <div class="q keys"><b>Controls</b><p><kbd>&larr;</kbd><kbd>&rarr;</kbd> change lane, <kbd>&uarr;</kbd> jump, <kbd>&darr;</kbd> slide (or WASD). <kbd>F</kbd> strikes left, <kbd>J</kbd> right, <kbd>Space</kbd> both. On touch: swipe to move, tap a side to strike. A game controller works too.</p></div>
+  <div class="acts"><button class="btn main" data-show="home" data-fx="close">Done</button></div></div></section>
+
+<section id="s-pause" class="screen"><div class="card slim"><h2>Paused</h2><p>Take the time you need.</p><div class="col"><button class="btn main" id="p-resume">Continue</button><button class="btn" id="p-restart">Start again</button><button class="btn" id="p-finish">Finish here</button><button class="btn" id="p-home" data-fx="close">Menu</button></div></div></section>
+
+<section id="s-end" class="screen"><div class="card wide" id="end"></div></section>
+</main>
+
+<div id="hud" hidden>
+  <div id="watch" aria-label="Simulated heart rate"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="tr" d="M22 78A40 40 0 1 1 78 78"/><path class="zn" d="M22 78A40 40 0 1 1 78 78"/><path class="vl" id="hrarc" d="M22 78A40 40 0 1 1 78 78"/></svg><b id="hr">72</b><em>BPM</em><span id="zone">Warming up</span><small><i id="hrv">50</i> ms HRV<br>simulated</small></div>
+  <div id="score"><b id="pts">0</b><span id="combo"></span><div id="surge" aria-label="Surge"><i></i></div></div>
+  <ol id="route" aria-hidden="true"></ol>
+  <div id="verdict" aria-hidden="true"></div>
+  <div id="place"><b></b><span></span></div>
+  <div id="say" role="status" aria-live="polite" data-fx="none"></div>
+  <div id="teach" hidden><div class="pads"><i class="L"></i><i class="R"></i></div><b></b><span></span></div>
+</div>
+<div id="count" aria-hidden="true"></div>
+<div id="demo" hidden><span>Demo</span><button class="btn sm" id="d-play">Play now</button><button class="btn sm" id="d-sound" hidden>Turn on sound</button></div>
+<noscript>Neon Run needs JavaScript and WebGL 2.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

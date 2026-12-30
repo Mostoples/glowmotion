@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GlowMotion app</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="description" content="GlowMotion companion app: a design demonstration with simulated data. Supports relapse prevention alongside care. It does not diagnose.">
+<meta name="theme-color" content="#0A0718">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GlowMotion">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preload" href="./fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<div class="stage">
+  <aside class="caption">
+    <img src="./icons/mark.svg" width="52" height="52" alt="">
+    <p class="cap-title">Move with<br>the light</p>
+    <p>The GlowMotion companion app brings together light stick sessions, digital biomarkers from a watch, and the people you choose.</p>
+    <p class="cap-note">Design demonstration. All health data shown is simulated. GlowMotion supports care and does not replace it.</p>
+    <p class="cap-links"><a href="../play/">Open the game</a><a href="../">Project site</a></p>
+  </aside>
+  <div class="bezel">
+    <div class="app" id="app">
+      <canvas id="light" aria-hidden="true"></canvas>
+      <div class="shell" id="shell">
+        <header class="top">
+          <a class="brand" href="#home" aria-label="GlowMotion, home"><img src="./icons/mark.svg" alt="" width="30" height="30"></a>
+          <button class="simchip" id="simchip" type="button"><i></i>Simulated data</button>
+          <span class="fxctl" id="fxctl" hidden></span>
+          <button class="iconbtn" id="settings" type="button" aria-label="Settings"></button>
+        </header>
+        <main id="main">
+          <section class="view" id="v-home" aria-labelledby="h-home"></section>
+          <section class="view" id="v-biomarkers" aria-labelledby="h-biomarkers" hidden></section>
+          <section class="view" id="v-play" aria-labelledby="h-play" hidden></section>
+          <section class="view" id="v-glimo" aria-labelledby="h-glimo" hidden></section>
+          <section class="view" id="v-circle" aria-labelledby="h-circle" hidden></section>
+        </main>
+        <nav class="nav" id="nav" aria-label="Main"></nav>
+      </div>
+      <div id="layer"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <noscript><p class="nojs">This app needs JavaScript. If you are in crisis in Indonesia, call 119 and choose extension 8.</p></noscript>
+    </div>
+  </div>
+</div>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs id="defs">
+  <linearGradient id="g-tube" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--la)"/><stop offset=".5" stop-color="var(--lb)"/><stop offset="1" stop-color="var(--lc)"/></linearGradient>
+</defs></svg>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

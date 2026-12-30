@@ -1,0 +1,841 @@
+{
+ "_note": "All values are IN-SILICO (simulated) results from paper/model/run_all.py. No patient, user or prototype data.",
+ "seed": 2027,
+ "versions": {
+  "python": "3.12.10",
+  "numpy": "2.4.6",
+  "scipy": "1.18.1",
+  "sklearn": "1.5.1"
+ },
+ "swing_detection": {
+  "sessions_per_level": 60,
+  "session_seconds": 90,
+  "match_tolerance_ms": 150,
+  "levels": [
+   {
+    "level": "none",
+    "tremor_rms_rad_s": 0.0,
+    "sensor_noise_scale": 1,
+    "swings": 4254,
+    "precision": 0.9729,
+    "precision_ci": [
+     0.9669,
+     0.9779
+    ],
+    "recall": 0.9187,
+    "recall_ci": [
+     0.9083,
+     0.9296
+    ],
+    "f1": 0.945,
+    "f1_ci": [
+     0.9386,
+     0.9516
+    ],
+    "direction_accuracy": 0.9949,
+    "direction_accuracy_ci": [
+     0.9924,
+     0.9971
+    ],
+    "timing_mae_ms": 10.6342,
+    "timing_mae_ms_ci": [
+     10.2852,
+     10.9626
+    ],
+    "timing_bias_ms": -10.0817,
+    "timing_bias_ms_ci": [
+     -10.3834,
+     -9.7651
+    ],
+    "timing_p95_ms": 23.5357,
+    "timing_p95_ms_ci": [
+     21.7212,
+     24.8668
+    ]
+   },
+   {
+    "level": "mild",
+    "tremor_rms_rad_s": 0.3,
+    "sensor_noise_scale": 1,
+    "swings": 4145,
+    "precision": 0.9667,
+    "precision_ci": [
+     0.9598,
+     0.9736
+    ],
+    "recall": 0.9305,
+    "recall_ci": [
+     0.9217,
+     0.9388
+    ],
+    "f1": 0.9482,
+    "f1_ci": [
+     0.9411,
+     0.955
+    ],
+    "direction_accuracy": 0.9956,
+    "direction_accuracy_ci": [
+     0.9934,
+     0.9976
+    ],
+    "timing_mae_ms": 12.7836,
+    "timing_mae_ms_ci": [
+     12.4426,
+     13.1275
+    ],
+    "timing_bias_ms": -10.1852,
+    "timing_bias_ms_ci": [
+     -10.522,
+     -9.7871
+    ],
+    "timing_p95_ms": 30.2235,
+    "timing_p95_ms_ci": [
+     28.9883,
+     31.0366
+    ]
+   },
+   {
+    "level": "moderate",
+    "tremor_rms_rad_s": 0.8,
+    "sensor_noise_scale": 1.5,
+    "swings": 4271,
+    "precision": 0.9117,
+    "precision_ci": [
+     0.9028,
+     0.9197
+    ],
+    "recall": 0.9361,
+    "recall_ci": [
+     0.9261,
+     0.9462
+    ],
+    "f1": 0.9238,
+    "f1_ci": [
+     0.9159,
+     0.9308
+    ],
+    "direction_accuracy": 0.9917,
+    "direction_accuracy_ci": [
+     0.989,
+     0.9942
+    ],
+    "timing_mae_ms": 22.3061,
+    "timing_mae_ms_ci": [
+     21.8003,
+     22.7961
+    ],
+    "timing_bias_ms": -13.559,
+    "timing_bias_ms_ci": [
+     -14.2696,
+     -12.825
+    ],
+    "timing_p95_ms": 56.7976,
+    "timing_p95_ms_ci": [
+     54.9161,
+     58.1689
+    ]
+   },
+   {
+    "level": "marked",
+    "tremor_rms_rad_s": 1.5,
+    "sensor_noise_scale": 2,
+    "swings": 4202,
+    "precision": 0.7914,
+    "precision_ci": [
+     0.7822,
+     0.801
+    ],
+    "recall": 0.9353,
+    "recall_ci": [
+     0.924,
+     0.9454
+    ],
+    "f1": 0.8573,
+    "f1_ci": [
+     0.8488,
+     0.8642
+    ],
+    "direction_accuracy": 0.9809,
+    "direction_accuracy_ci": [
+     0.9755,
+     0.9859
+    ],
+    "timing_mae_ms": 36.1516,
+    "timing_mae_ms_ci": [
+     35.1532,
+     37.1856
+    ],
+    "timing_bias_ms": -24.9717,
+    "timing_bias_ms_ci": [
+     -26.5484,
+     -23.3802
+    ],
+    "timing_p95_ms": 96.906,
+    "timing_p95_ms_ci": [
+     93.4131,
+     100.6285
+    ]
+   },
+   {
+    "level": "severe",
+    "tremor_rms_rad_s": 2.5,
+    "sensor_noise_scale": 3,
+    "swings": 4268,
+    "precision": 0.5581,
+    "precision_ci": [
+     0.5383,
+     0.5795
+    ],
+    "recall": 0.8828,
+    "recall_ci": [
+     0.8686,
+     0.8955
+    ],
+    "f1": 0.6838,
+    "f1_ci": [
+     0.6663,
+     0.702
+    ],
+    "direction_accuracy": 0.9026,
+    "direction_accuracy_ci": [
+     0.8649,
+     0.9304
+    ],
+    "timing_mae_ms": 50.1682,
+    "timing_mae_ms_ci": [
+     49.0757,
+     51.166
+    ],
+    "timing_bias_ms": -34.2881,
+    "timing_bias_ms_ci": [
+     -37.0384,
+     -31.5584
+    ],
+    "timing_p95_ms": 122.7976,
+    "timing_p95_ms_ci": [
+     119.5076,
+     125.9971
+    ]
+   }
+  ]
+ },
+ "heart_rate_control": {
+  "fixed": {
+   "in_zone_pct": 41.287,
+   "in_zone_ci": [
+    38.7284,
+    43.6396
+   ],
+   "above85_pct": 5.518,
+   "above85_ci": [
+    4.379,
+    6.7307
+   ],
+   "below_zone_pct": 37.887,
+   "any_above85_pct": 11.5,
+   "median_in_zone_pct": 31.5,
+   "true_hrmax_in_zone_pct": 44.3538,
+   "true_hrmax_above85_pct": 6.212,
+   "beta_blocker": {
+    "n": 130,
+    "in_zone_pct": 24.4936,
+    "above85_pct": 0.0,
+    "true_hrmax_in_zone_pct": 46.8308,
+    "true_hrmax_above85_pct": 5.7154
+   },
+   "no_beta_blocker": {
+    "n": 870,
+    "in_zone_pct": 43.7964,
+    "above85_pct": 6.3425
+   },
+   "raised_resting_hr": {
+    "n": 543,
+    "in_zone_pct": 43.7305,
+    "above85_pct": 5.8143
+   },
+   "low_fitness": {
+    "n": 158,
+    "in_zone_pct": 35.9905,
+    "above85_pct": 19.6013
+   }
+  },
+  "adaptive": {
+   "in_zone_pct": 88.311,
+   "in_zone_ci": [
+    86.4237,
+    89.8954
+   ],
+   "above85_pct": 0.0848,
+   "above85_ci": [
+    0.042,
+    0.1332
+   ],
+   "below_zone_pct": 5.8207,
+   "any_above85_pct": 1.9,
+   "median_in_zone_pct": 100.0,
+   "true_hrmax_in_zone_pct": 77.039,
+   "true_hrmax_above85_pct": 2.772,
+   "beta_blocker": {
+    "n": 130,
+    "in_zone_pct": 79.9295,
+    "above85_pct": 0.0,
+    "true_hrmax_in_zone_pct": 26.5769,
+    "true_hrmax_above85_pct": 19.2628
+   },
+   "no_beta_blocker": {
+    "n": 870,
+    "in_zone_pct": 89.5634,
+    "above85_pct": 0.0975
+   },
+   "raised_resting_hr": {
+    "n": 543,
+    "in_zone_pct": 88.6829,
+    "above85_pct": 0.0727
+   },
+   "low_fitness": {
+    "n": 158,
+    "in_zone_pct": 81.8344,
+    "above85_pct": 0.347
+   }
+  },
+  "adaptive_clinician_limit": {
+   "in_zone_pct": 89.1993,
+   "in_zone_ci": [
+    87.3808,
+    90.733
+   ],
+   "above85_pct": 0.0898,
+   "above85_ci": [
+    0.0458,
+    0.1375
+   ],
+   "below_zone_pct": 3.8118,
+   "any_above85_pct": 2.1,
+   "median_in_zone_pct": 100.0,
+   "true_hrmax_in_zone_pct": 84.8307,
+   "true_hrmax_above85_pct": 0.309,
+   "beta_blocker": {
+    "n": 130,
+    "in_zone_pct": 86.7628,
+    "above85_pct": 0.0385,
+    "true_hrmax_in_zone_pct": 86.5128,
+    "true_hrmax_above85_pct": 0.3167
+   },
+   "no_beta_blocker": {
+    "n": 870,
+    "in_zone_pct": 89.5634,
+    "above85_pct": 0.0975
+   },
+   "raised_resting_hr": {
+    "n": 543,
+    "in_zone_pct": 88.8683,
+    "above85_pct": 0.0767
+   },
+   "low_fitness": {
+    "n": 158,
+    "in_zone_pct": 78.6572,
+    "above85_pct": 0.3608
+   }
+  },
+  "difference_in_zone_points": 47.024,
+  "difference_ci": [
+   44.5108,
+   49.4245
+  ],
+  "n": 1000,
+  "fixed_tempo_bpm": 90,
+  "main_phase_min": 10,
+  "session_min": 15
+ },
+ "early_warning": {
+  "horizon_days": 28,
+  "alert_rate_target_per_person_month": 0.25,
+  "n_participants": 1600,
+  "n_train": 800,
+  "n_test": 800,
+  "relapses_train": 138,
+  "relapses_test": 121,
+  "follow_up_days": 270,
+  "person_days_test": 144382,
+  "base_rate_28d_pct": 2.2711,
+  "effect_size_sd": 0.75,
+  "results": {
+   "personal": {
+    "auroc": 0.5665,
+    "sensitivity": 0.3554,
+    "false_alerts_per_person_month": 0.2409,
+    "lead_time_median_days": 12.0,
+    "lead_time_iqr_days": [
+     6.0,
+     18.0
+    ],
+    "detected": 43,
+    "auroc_ci": [
+     0.5359,
+     0.5954
+    ],
+    "sensitivity_ci": [
+     0.2737,
+     0.437
+    ],
+    "false_alerts_per_person_month_ci": [
+     0.2288,
+     0.2523
+    ],
+    "lead_time_median_days_ci": [
+     8.0,
+     15.0
+    ]
+   },
+   "population": {
+    "auroc": 0.5388,
+    "sensitivity": 0.2893,
+    "false_alerts_per_person_month": 0.2924,
+    "lead_time_median_days": 14.0,
+    "lead_time_iqr_days": [
+     4.5,
+     21.5
+    ],
+    "detected": 35,
+    "auroc_ci": [
+     0.4943,
+     0.5834
+    ],
+    "sensitivity_ci": [
+     0.2072,
+     0.3707
+    ],
+    "false_alerts_per_person_month_ci": [
+     0.2606,
+     0.3235
+    ],
+    "lead_time_median_days_ci": [
+     9.0,
+     19.0
+    ]
+   },
+   "logistic": {
+    "auroc": 0.5869,
+    "sensitivity": 0.3802,
+    "false_alerts_per_person_month": 0.2706,
+    "lead_time_median_days": 10.5,
+    "lead_time_iqr_days": [
+     3.25,
+     16.75
+    ],
+    "detected": 46,
+    "auroc_ci": [
+     0.5526,
+     0.6173
+    ],
+    "sensitivity_ci": [
+     0.296,
+     0.4679
+    ],
+    "false_alerts_per_person_month_ci": [
+     0.2581,
+     0.2834
+    ],
+    "lead_time_median_days_ci": [
+     7.5,
+     14.5
+    ]
+   },
+   "random_alerts": {
+    "sensitivity": 0.2244,
+    "false_alerts_per_person_month": 0.2644
+   }
+  },
+  "bands": [
+   {
+    "band": "Steady",
+    "range": [
+     0,
+     39
+    ],
+    "person_days": 129755,
+    "share_of_days_pct": 89.8692,
+    "relapse_within_28d_pct": 2.0739,
+    "ci": [
+     1.6956,
+     2.4671
+    ]
+   },
+   {
+    "band": "Watch",
+    "range": [
+     40,
+     69
+    ],
+    "person_days": 11638,
+    "share_of_days_pct": 8.0606,
+    "relapse_within_28d_pct": 4.0557,
+    "ci": [
+     3.0882,
+     5.1838
+    ]
+   },
+   {
+    "band": "Reach out",
+    "range": [
+     70,
+     100
+    ],
+    "person_days": 2989,
+    "share_of_days_pct": 2.0702,
+    "relapse_within_28d_pct": 3.8809,
+    "ci": [
+     2.2513,
+     5.9502
+    ]
+   }
+  ],
+  "band_cutpoints_raw": [
+   0.6113,
+   1.0123
+  ],
+  "reach_out_operating_point": {
+   "threshold": 70,
+   "sensitivity": 0.2314,
+   "false_alerts_per_person_month": 0.1528,
+   "lead_time_median_days": 10.5
+  },
+  "alert_ppv_pct": 3.7037,
+  "false_alert_sources_pct": {
+   "illness": 26.6547,
+   "bad week": 52.2361,
+   "travel": 9.3023,
+   "none of these": 20.7513
+  },
+  "effect_size_sensitivity": [
+   {
+    "effect_size_sd": 0,
+    "personal": {
+     "auroc": 0.4897,
+     "auroc_ci": [
+      0.4583,
+      0.5168
+     ],
+     "sensitivity": 0.2231,
+     "sensitivity_ci": [
+      0.1538,
+      0.3009
+     ],
+     "false_alerts_per_person_month": 0.2471,
+     "lead_time_median_days": 14.0
+    },
+    "population": {
+     "auroc": 0.4957,
+     "auroc_ci": [
+      0.45,
+      0.5367
+     ],
+     "sensitivity": 0.1901,
+     "sensitivity_ci": [
+      0.116,
+      0.2645
+     ],
+     "false_alerts_per_person_month": 0.2962,
+     "lead_time_median_days": 19.0
+    },
+    "logistic": {
+     "auroc": 0.502,
+     "auroc_ci": [
+      0.4712,
+      0.5359
+     ],
+     "sensitivity": 0.1983,
+     "sensitivity_ci": [
+      0.1318,
+      0.2774
+     ],
+     "false_alerts_per_person_month": 0.2501,
+     "lead_time_median_days": 16.5
+    }
+   },
+   {
+    "effect_size_sd": 0.25,
+    "personal": {
+     "auroc": 0.5164,
+     "auroc_ci": [
+      0.486,
+      0.543
+     ],
+     "sensitivity": 0.2645,
+     "sensitivity_ci": [
+      0.1968,
+      0.3482
+     ],
+     "false_alerts_per_person_month": 0.246,
+     "lead_time_median_days": 14.0
+    },
+    "population": {
+     "auroc": 0.5097,
+     "auroc_ci": [
+      0.465,
+      0.5513
+     ],
+     "sensitivity": 0.2314,
+     "sensitivity_ci": [
+      0.1552,
+      0.3141
+     ],
+     "false_alerts_per_person_month": 0.2958,
+     "lead_time_median_days": 17.0
+    },
+    "logistic": {
+     "auroc": 0.5311,
+     "auroc_ci": [
+      0.4982,
+      0.567
+     ],
+     "sensitivity": 0.2066,
+     "sensitivity_ci": [
+      0.1314,
+      0.2742
+     ],
+     "false_alerts_per_person_month": 0.2687,
+     "lead_time_median_days": 16.0
+    }
+   },
+   {
+    "effect_size_sd": 0.5,
+    "personal": {
+     "auroc": 0.5427,
+     "auroc_ci": [
+      0.5143,
+      0.5701
+     ],
+     "sensitivity": 0.2975,
+     "sensitivity_ci": [
+      0.2276,
+      0.3827
+     ],
+     "false_alerts_per_person_month": 0.2432,
+     "lead_time_median_days": 14.0
+    },
+    "population": {
+     "auroc": 0.5243,
+     "auroc_ci": [
+      0.4809,
+      0.5663
+     ],
+     "sensitivity": 0.2645,
+     "sensitivity_ci": [
+      0.1833,
+      0.342
+     ],
+     "false_alerts_per_person_month": 0.2947,
+     "lead_time_median_days": 14.5
+    },
+    "logistic": {
+     "auroc": 0.5616,
+     "auroc_ci": [
+      0.5299,
+      0.5946
+     ],
+     "sensitivity": 0.2397,
+     "sensitivity_ci": [
+      0.1692,
+      0.3001
+     ],
+     "false_alerts_per_person_month": 0.2575,
+     "lead_time_median_days": 14.0
+    }
+   },
+   {
+    "effect_size_sd": 0.75,
+    "personal": {
+     "auroc": 0.5665,
+     "auroc_ci": [
+      0.5375,
+      0.5939
+     ],
+     "sensitivity": 0.3554,
+     "sensitivity_ci": [
+      0.2759,
+      0.4464
+     ],
+     "false_alerts_per_person_month": 0.2409,
+     "lead_time_median_days": 12.0
+    },
+    "population": {
+     "auroc": 0.5388,
+     "auroc_ci": [
+      0.4925,
+      0.5808
+     ],
+     "sensitivity": 0.2893,
+     "sensitivity_ci": [
+      0.2166,
+      0.3638
+     ],
+     "false_alerts_per_person_month": 0.2924,
+     "lead_time_median_days": 14.0
+    },
+    "logistic": {
+     "auroc": 0.5869,
+     "auroc_ci": [
+      0.5562,
+      0.6181
+     ],
+     "sensitivity": 0.3802,
+     "sensitivity_ci": [
+      0.2908,
+      0.454
+     ],
+     "false_alerts_per_person_month": 0.2706,
+     "lead_time_median_days": 10.5
+    }
+   },
+   {
+    "effect_size_sd": 1.0,
+    "personal": {
+     "auroc": 0.5873,
+     "auroc_ci": [
+      0.5586,
+      0.6129
+     ],
+     "sensitivity": 0.4463,
+     "sensitivity_ci": [
+      0.362,
+      0.5231
+     ],
+     "false_alerts_per_person_month": 0.2536,
+     "lead_time_median_days": 10.0
+    },
+    "population": {
+     "auroc": 0.5529,
+     "auroc_ci": [
+      0.5078,
+      0.595
+     ],
+     "sensitivity": 0.3306,
+     "sensitivity_ci": [
+      0.2379,
+      0.3986
+     ],
+     "false_alerts_per_person_month": 0.2896,
+     "lead_time_median_days": 12.0
+    },
+    "logistic": {
+     "auroc": 0.608,
+     "auroc_ci": [
+      0.5777,
+      0.6363
+     ],
+     "sensitivity": 0.4628,
+     "sensitivity_ci": [
+      0.3797,
+      0.5455
+     ],
+     "false_alerts_per_person_month": 0.265,
+     "lead_time_median_days": 10.0
+    }
+   },
+   {
+    "effect_size_sd": 1.5,
+    "personal": {
+     "auroc": 0.6209,
+     "auroc_ci": [
+      0.593,
+      0.6435
+     ],
+     "sensitivity": 0.5455,
+     "sensitivity_ci": [
+      0.4726,
+      0.6201
+     ],
+     "false_alerts_per_person_month": 0.2465,
+     "lead_time_median_days": 11.0
+    },
+    "population": {
+     "auroc": 0.5787,
+     "auroc_ci": [
+      0.5354,
+      0.6202
+     ],
+     "sensitivity": 0.4215,
+     "sensitivity_ci": [
+      0.3361,
+      0.5038
+     ],
+     "false_alerts_per_person_month": 0.2837,
+     "lead_time_median_days": 10.0
+    },
+    "logistic": {
+     "auroc": 0.6408,
+     "auroc_ci": [
+      0.6131,
+      0.6696
+     ],
+     "sensitivity": 0.5372,
+     "sensitivity_ci": [
+      0.4537,
+      0.6198
+     ],
+     "false_alerts_per_person_month": 0.2549,
+     "lead_time_median_days": 10.0
+    }
+   }
+  ],
+  "logistic_weights": {
+   "Sleep": 0.1608,
+   "Resting HR and HRV": 0.3685,
+   "Activity": 0.0953,
+   "Rhythm timing": 0.1016,
+   "Check-in": 0.1035
+  },
+  "auroc_difference_personal_minus_population": 0.0277,
+  "auroc_difference_ci": [
+   -0.0206,
+   0.0715
+  ]
+ },
+ "bom_estimate_idr_thousand": {
+  "_note": "ESTIMATE by the authors for single-unit prototype parts; not supplier quotations. Smartwatch and phone excluded.",
+  "items": [
+   {
+    "item": "ESP32-S3 module",
+    "idr_thousand": 65
+   },
+   {
+    "item": "6-axis IMU",
+    "idr_thousand": 35
+   },
+   {
+    "item": "RGB LED strip core",
+    "idr_thousand": 40
+   },
+   {
+    "item": "Vibration motor and driver",
+    "idr_thousand": 15
+   },
+   {
+    "item": "Li-Po 1000 mAh with protection",
+    "idr_thousand": 55
+   },
+   {
+    "item": "Charger, regulator, PCB, passives",
+    "idr_thousand": 75
+   },
+   {
+    "item": "Frosted tube, collar, handle, rubber grip",
+    "idr_thousand": 120
+   },
+   {
+    "item": "Button, status LEDs, fasteners",
+    "idr_thousand": 20
+   },
+   {
+    "item": "Charging dock (shell, contacts, LED ring, cable)",
+    "idr_thousand": 85
+   },
+   {
+    "item": "Consumables and contingency (about 10 %)",
+    "idr_thousand": 50
+   }
+  ],
+  "total": 560
+ }
+}

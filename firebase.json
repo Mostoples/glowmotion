@@ -1,0 +1,2 @@
+{"hosting":{"site":"glowmotion-id","public":"dist","ignore":["firebase.json","**/.*","**/node_modules/**","**/README.md"],
+"headers":[{"source":"**/*.@(js|css|html)","headers":[{"key":"Cache-Control","value":"public,max-age=300"}]},{"source":"**/*.@(webp|png|jpg|glb|mp4|woff2|ttf)","headers":[{"key":"Cache-Control","value":"public,max-age=86400"}]},{"source":"**","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}]}}

@@ -1,0 +1,155 @@
+<!doctype html><meta charset=utf8><link rel=icon href="data:,"><link rel=stylesheet href=common.css>
+<style>
+html.tall,.tall body{width:1080px;height:1920px}
+#out{position:absolute;left:0;top:0}
+.tx{position:absolute;left:112px;bottom:104px;width:900px;visibility:hidden;text-shadow:0 2px 28px rgba(8,5,22,.55)}.tx .d{font-size:104px}.tx .cap{margin-top:22px;font-size:38px;width:720px}
+.tx{isolation:isolate}.tx::before{content:'';position:absolute;inset:-160px -120px -160px -240px;background:radial-gradient(closest-side,rgba(10,7,26,.62),rgba(10,7,26,.38) 55%,transparent);z-index:-1}.tx.c::before,.tx.dir::before{display:none}.tx.top{bottom:auto;top:190px}.tx.r{left:1010px;width:800px}.tx.c{left:0;right:0;width:auto;text-align:center;top:50%;bottom:auto;transform:translateY(-50%)}.tx.c .d{font-size:66px}
+.tx.xl .d{font-size:150px}.tx.part .d{font-size:84px}.tx.dir .d{font-size:200px}
+.note{position:absolute;right:112px;bottom:84px;font-size:26px;font-weight:600;color:#d3cbee;visibility:hidden}
+.bm{display:flex;gap:26px;align-items:center;font-size:44px;font-weight:700;height:84px}.bm i{width:18px;height:18px;border-radius:9px}
+#end{position:absolute;inset:0;visibility:hidden}#end::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,7,26,.80),rgba(10,7,26,.58) 38%,transparent 62%)}.tall #end::before{background:linear-gradient(180deg,rgba(10,7,26,.72),rgba(10,7,26,.45) 32%,transparent 48%,transparent 74%,rgba(10,7,26,.7))}#end img{position:absolute;left:112px;top:290px;width:900px}#end .d{position:absolute;left:120px;top:560px;font-size:58px}#end .u{position:absolute;left:120px;top:672px;font-size:44px;font-weight:700}#end .n{position:absolute;left:120px;bottom:92px;font-size:28px;font-weight:600;color:#e2dcf4}
+.tall .tx{left:76px;width:930px;bottom:330px}.tall .tx .d{font-size:112px}.tall .tx .cap{font-size:46px;width:860px}.tall .tx.top,.tall .tx.r{left:76px;top:230px;bottom:auto}.tall .tx.xl .d{font-size:148px}.tall .tx.part .d{font-size:92px}.tall .tx.dir .d{font-size:210px}.tall .tx.c{left:0;width:1080px;top:50%;bottom:auto}.tall .tx.top.bmk{top:auto;bottom:320px}.tall .tx.c .d{font-size:56px}
+.tall .note{right:auto;left:76px;bottom:250px;font-size:34px;width:900px}.tall .bm{font-size:54px;height:92px}
+.tall #end img{left:90px;top:250px;width:900px}.tall #end .d{left:96px;top:510px;font-size:62px}.tall #end .u{left:96px;top:620px;font-size:54px}.tall #end .n{left:96px;bottom:160px;font-size:34px;width:880px}
+</style>
+<canvas id=out></canvas><div id=txt></div>
+<div id=end><img src=assets/logo-light.svg><div class=d data-s>Move with the light.</div><div class=u>glowmotion-id.web.app</div><div class=n>Concept and playable demo. Supports care, never replaces it.</div></div>
+<script src=vendor/gsap.min.js></script><script type=importmap>{"imports":{"three":"./w/vendor/three/three.module.min.js","three/addons/":"./w/vendor/three/addons/"}}</script>
+<script type=module>
+import {THREE,film,plane,tex,footage,clamp,P,mix,mix3,lmix,E,orbit} from './kit.js';
+import {$,$$,split,show} from './lib.js';
+import {FOOT} from './switch.js';
+import {TRAIL_VERT,TRAIL_FRAG} from './w/js/shaders.js';
+const Q=new URLSearchParams(location.search),TALL=Q.has('tall'),W=TALL?1080:1920,H=TALL?1920:1080;if(TALL)document.documentElement.classList.add('tall');
+await Promise.all(['700 40px Unbounded','500 40px "Plus Jakarta Sans"','600 40px "Plus Jakarta Sans"','700 40px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f)));
+const B=60/128,b=n=>n*4*B,F=await film($('#out'),W,H,TALL?1.25:1.25);if(Q.has('quick'))F.quick=true;
+
+// ---- typography -------------------------------------------------------------------------------------------------------
+// [in, out, class, heading, caption, note]
+const TX=[
+ [1.95,3.0,'c','One light.'],
+ [b(2)+.12,5.25,'xl','Your move.'],
+ [b(3)+.1,7.06,'top','GlowStick<br>Controller','The handheld motion controller of the game.'],
+ [b(4)+.55,b(5)-.22,'xl','Swing it.'],
+ [b(5)+.1,b(6)-.2,'xl','Feel<br>the beat.'],
+ [b(6),b(6)+B-.09,'dir d0','Left'],[b(6)+B,b(6)+2*B-.09,'dir d1','Up'],[b(6)+2*B,b(6)+3*B-.09,'dir d2','Right'],[b(6)+3*B,b(7)-.12,'dir d3','Down'],
+ [b(8)+.12,b(9)-.34,'','Move.','Swing on the beat. The tempo adapts to your heart rate.'],
+ [b(9)+.1,b(10)-.42,'top','Measure.','A smartwatch reads your digital biomarkers.','Simulated data'],
+ [b(10)+.28,b(11)-.22,'top bmk','','','Simulated data'],
+ [b(11)+.1,b(12)-.40,'r top','Understand.','Glimo, your AI assistant, shows how this week differs from your own usual.','A conversation starter, not a diagnosis.'],
+ [b(12)+.35,b(13)-.18,'top','Reach out.','You choose who sees what, and when.','Simulated data'],
+];
+$('#txt').innerHTML=TX.map((x,i)=>`<div class="tx ${x[2]}" id=t${i}>${x[0]===b(10)+.28?'<div class=bms>'+[['#FF4FA3','Heart rate'],['#4FE3FF','Heart rate variability'],['#9b7bff','Sleep'],['#FFC24B','Activity']].map(m=>`<div class=bm><i style="background:${m[0]}"></i>${m[1]}</div>`).join('')+'</div>':`<div class=d data-s>${x[3]}</div>`}${x[4]?`<div class=cap>${x[4]}</div>`:''}</div>${x[5]?`<div class=note id=n${i}>${x[5]}</div>`:''}`).join('');
+for(const[q,s]of TALL?[['.d0','top:260px;bottom:auto'],['.d1','top:260px;bottom:auto;text-align:center;left:76px'],['.d2','top:260px;bottom:auto;text-align:right'],['.d3','bottom:330px;text-align:center']]:[['.d0','top:130px;bottom:auto'],['.d1','top:130px;bottom:auto;left:1500px'],['.d2','top:130px;bottom:auto;left:auto;right:112px;text-align:right'],['.d3','bottom:90px']])$(q).style.cssText+=s;
+split();const tl=gsap.timeline({paused:true});
+TX.forEach((x,i)=>{const e=$('#t'+i),[a,z]=x,dir=x[2].startsWith('dir');tl.set(e,{visibility:'visible'},a);if($$('.m i',e).length)tl.fromTo($$('.m i',e),{yPercent:150},{yPercent:0,duration:dir?.2:.55,stagger:dir?0:.06,ease:'power4.out'},a);
+ if($('.cap',e))tl.fromTo($('.cap',e),{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.45,ease:'power3.out'},a+.18);$$('.bm',e).forEach((m,j)=>tl.fromTo(m,{autoAlpha:0,x:-30},{autoAlpha:1,x:0,duration:.35,ease:'power3.out'},a+j*.12));
+ const n=$('#n'+i);if(n)tl.fromTo(n,{autoAlpha:0},{autoAlpha:1,duration:.3},a+.1).to(n,{autoAlpha:0,duration:.18},z-.18);const o=dir?.09:.2;tl.to(e,{opacity:0,duration:o,ease:'power1.in'},z-o).set(e,{visibility:'hidden'},z)});
+const e0=b(14);tl.fromTo('#end',{autoAlpha:0},{autoAlpha:1,duration:.5},e0-.05).fromTo('#end img',{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:.6,ease:'power3.out'},e0+.02).fromTo('#end .d i',{yPercent:150},{yPercent:0,duration:.6,stagger:.06,ease:'power4.out'},e0+.4).fromTo('#end .u',{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.5},e0+.8).fromTo('#end .n',{autoAlpha:0},{autoAlpha:1,duration:.5},e0+1.1);tl.set({},{},30);
+
+// ---- UI in 3D space ---------------------------------------------------------------------------------------------------
+const game=footage(TALL?FOOT.A_tall:FOOT.A),gameB=FOOT.B?footage(TALL?FOOT.B_tall:FOOT.B):null,SW=TALL?11.6:20.8,SH=TALL?20.6:11.7,screen=plane(SW,SH,.5);screen.material.uniforms.s.value=game.t;screen.position.set(0,TALL?12.6:11.3,-2);
+const PH=9,PW=PH*390/844,ph=async n=>{const p=plane(PW+.26,PH+.26,.72,.13);p.material.uniforms.s.value=await tex(`assets/shots/${n}.png`);F.ui.add(p);return p},bio=await ph('biomarkers'),home=await ph('home'),glm=await ph('glimo'),circ=await ph('circle');F.ui.add(screen);
+const phone=(p,x,y,z,ry=0)=>{p.visible=true;p.position.set(x,y,z);p.rotation.set(0,ry,0)};
+
+// ---- lens: portrait gets a taller field of view and its own framing ---------------------------------------------------
+const lens=(c,m=1.7,shift)=>{if(TALL){c.fov=2*Math.atan(Math.tan((c.fov||32)*Math.PI/360)*m)*180/Math.PI;c.shift=shift||[0,.04]}return c};
+const V=new THREE.Vector3(),wp=(o,x,y,z)=>{V.set(x,y,z);o.localToWorld(V);return[V.x,V.y,V.z]};
+const punch=(t,t0)=>{const x=(t-t0)/B;return x<-.3?0:x<0?E.i((x+.3)/.3):Math.exp(-x*3.4)*(1-.35*Math.sin(x*9)*Math.exp(-x*3))};
+const glimoTummy=o=>{let r=null;o.glimo.root.traverse(m=>{if(m.isMesh&&m.material.name==='glimo_tummy'&&!r)r=m});if(!r)return[-3.2,3,29];r.updateWorldMatrix(true,false);if(!r.geometry.boundingBox)r.geometry.computeBoundingBox();const c=r.geometry.boundingBox.getCenter(new THREE.Vector3()).applyMatrix4(r.matrixWorld);return[c.x,c.y,c.z]};
+const ENV=new Map();const env=(o,k)=>{for(const n in o.M){const m=o.M[n];if(m&&m.envMapIntensity!==undefined){if(!ENV.has(m))ENV.set(m,m.envMapIntensity);m.envMapIntensity=ENV.get(m)*k}}};
+const noStick=o=>{o.stick.visible=o.dock.visible=false},yes=o=>{o.stick.visible=o.dock.visible=true;env(o,1)};
+
+// two-handed swing: side 0 = left hand, 1 = right hand; each key lands on its beat
+const KY=[[-1,-1.5,-2.0,80],[0,-1.3,-.4,174],[1,-1.5,-1.9,94],[2,-2.3,-2.3,110],[3,-2.6,2.2,262],[4,-2.6,1.8,258]],KR=[[-1,-2.0,-2.3,106],[0,-2.3,-2.3,112],[1,-1.5,-1.9,94],[2,-1.3,-.4,174],[3,-2.6,2.2,262],[4,-2.6,1.8,258]];
+function hand(q,side){const K=side?KR:KY;let i=0;while(i<K.length-2&&q>=K[i+1][0])i++;const A=K[i],C=K[i+1],x=P(q,A[0],C[0]),k=E.io(P(x,.28,1)),f=Math.exp(-x*6)*Math.sin(x*15)*4*(i>0?1:0),v=[1,2,3].map(j=>mix(A[j],C[j],k)),a=(v[2]+f)*Math.PI/180,s=side?-1:1;return{b:[s*v[0],5.9+v[1],20+(side?-.5:.5)],d:[s*Math.cos(a),Math.sin(a),0]}}
+const HS=1.85,hold=(g,h)=>{g.visible=true;g.position.set(...h.b);g.scale.setScalar(HS);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(...h.d));g.updateMatrixWorld(true)};
+let RB=null;const RN=90;function ribbons(scene,q){
+  if(!RB){RB=[0,1].map(()=>{const g=new THREE.BufferGeometry(),tu=[],ix=[];for(let i=0;i<=RN;i++){tu.push(i/RN,0,i/RN,1);if(i<RN){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}g.setAttribute('position',new THREE.BufferAttribute(new Float32Array((RN+1)*6),3));g.setAttribute('aTU',new THREE.BufferAttribute(new Float32Array(tu),2));g.setIndex(ix);const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{uI:{value:1.7}},vertexShader:TRAIL_VERT,fragmentShader:TRAIL_FRAG,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,side:THREE.DoubleSide}));m.frustumCulled=false;m.renderOrder=22;scene.add(m);return m})}
+  RB.forEach((m,s)=>{m.visible=true;const p=m.geometry.attributes.position;for(let i=0;i<=RN;i++){const h=hand(q-i/RN*1.15,s);[1.36,3.08].forEach((l,j)=>p.setXYZ(i*2+j,h.b[0]+h.d[0]*l*HS,h.b[1]+h.d[1]*l*HS,h.b[2]))}p.needsUpdate=true});
+}
+function shot(t){
+  if(RB)for(const m of RB)m.visible=false;
+  const beat=t/B,pulse=.6;for(const p of F.ui.children)p.visible=false;
+  // 1. Macro. The camera sinks into the pink ring of the button, the air stops, then it is thrown back over the sea.
+  if(t<b(3)-.32){
+    const on=E.o(P(t,2*B,2*B+.3)),k=E.i2(P(t,.2,2.95)),z=P(t,3.3,3.75),far=[-.10,.035,1];
+    const wide=[-1.2,TALL?8.2:8.6,0];let d=lmix(1.15,.315,k*.3+P(t,0,2.95)*.7)*(1-.03*P(t,2.9,3.3)),dir=[.22*(1-k),.10*(1-k),1],tg=null,fov=32;
+    if(t>3.3){const e=E.crash(z);d=lmix(.315,TALL?78:66,z>=1?1:e);dir=mix3([0,0,1],far,E.s(z));tg=wide;if(t>b(2)){const q=t-b(2);d*=1+.045*Math.exp(-q*6)*Math.sin(q*13)-.028*q}}
+    const aw=t<3.3,wake=E.o(P(t,3.55,5.0));
+    return{u:.9,pulse,ov:{light:aw?mix(.02,.16,on):mix(.05,1.25,E.i(P(t,3.5,3.95))),warm:0,wake,s1:0,form:0,ring:aw?0:mix(0,1,E.s(P(t,3.6,4.4))),dawn:aw?.02:.12,mist:.6,exposure:1.05,dim:1,swing:0},
+      hook:o=>{yes(o);env(o,aw?mix(.10,.30,on):mix(.06,1,E.s(P(t,3.5,4.1))));const dead=t>2.95?mix(1,.42,P(t,2.95,3.05))+.58*E.i(P(t,3.55,4.3)):1;o.M.pink.color.multiplyScalar(mix(.42,.86,on)*dead);o.M.led.color.multiplyScalar(t>2.95?mix(.07,1,P(t,3.65,4.2)):mix(.2,1,on));o.M.cyan.color.multiplyScalar(t>2.95?mix(.05,1,P(t,3.65,4.2)):mix(.12,1,on))},
+      after:o=>{if(aw){const g=mix(1,.3,P(t,2.95,3.05));o.key.intensity=(.10+.16*on)*g;o.rim.intensity=.4*g}else{const g=E.s(P(t,3.5,4.1));o.key.intensity=mix(.08,o.key.intensity,g);o.rim.intensity=mix(.12,o.rim.intensity,g)}},cam:o=>{const T=wp(o.stick,0,1.03,.198);return lens({...orbit(tg?mix3(T,tg,t>=b(2)?1:E.i(z)):T,dir,d),fov,near:.01},t<3.3?1.0:1.25,[0,t<3.3?0:.02])}};
+  }
+  // 2. Crash zoom to the hero, then a dolly zoom: the stick keeps its size while the world stretches behind it.
+  if(t<b(4)){
+    const a=E.back(P(t,b(3)-.32,b(3)+.12)),v=E.io(P(t,b(3)+.25,7.0)),into=E.crash(P(t,7.05,b(4))),f0=15,f1=66,size=TALL?15.5:12.2;
+    const fov=mix(f0,f1,v),hold=size/2/Math.tan(fov*Math.PI/360),d=mix(lmix(66*.95,size/2/Math.tan(f0*Math.PI/360),a),hold,P(t,b(3)+.12,b(3)+.25));
+    const fv=mix(32,fov,Math.min(1,a)),T=mix3([-1.2,8.6,0],[0,5.2,0],Math.min(1,a)),tube=[0,6.6,0];
+    const dd=lmix(d,.42,into),tt=mix3(T,tube,E.o(into)),k=1-into;
+    return{u:.9,pulse,ov:{light:mix(1.25,.20,E.s(into)),warm:0,wake:1,form:0,ring:1,dawn:.13,mist:.6,exposure:1.05,dim:1},hook:yes,cam:()=>lens({...orbit(tt,[mix(-.1,.12,v)*k,mix(.035,.02,a)*k,1],dd),fov:mix(fv,40,into),near:.02,shift:[-.17*Math.min(1,Math.max(0,a))*k,0]},mix(1.25,1,into),[0,-.10*Math.min(1,Math.max(0,a))*k])};
+  }
+  // 3. Out of the tube light: the closed controller rises from its dock while the camera orbits and climbs. Then the crowd answers.
+  if(t<b(6)){
+    const q=(t-b(4))/B,o1=E.back(P(q,-.05,1.1)),up=E.io(P(q,.35,3.4)),x=E.io(P(q,3.35,4.35)),q2=q-4,pn=[0,1,2,3].reduce((s,j)=>Math.max(s,punch(t,b(5)+j*B)),0)*(q2>-.35?1:0),out=E.i(P(q2,3.62,4));
+    const ans=q2<0?0:Math.exp(-(q2%1)*2.4)*(1-Math.exp(-(q2%1)*14));
+    return{u:.9,pulse:q2>-.2?1:.6,bp:q,ov:{light:mix(mix(.20,1.2,E.s(P(q,.1,1.2))),1.35+.25*ans,x),warm:0,wake:mix(1,1.25,x),s1:0,form:0,ring:1,dawn:.13,mist:.6,exposure:1.05,dim:mix(1,1.55+.45*ans,x),lift:0},
+      hook:o=>{yes(o);o.stick.position.y+=3.4*up;o.stick.rotateY(-.6*up);o.stickM()},
+      cam:o=>{const c=wp(o.stick,0,1.55,0),h=wp(o.stick,0,2.0,0),an=mix(-1.25,.42,E.ss(P(q,-.2,4.2))),near=mix3(h,[c[0],c[1]-.6*up,c[2]],Math.min(1,Math.max(0,o1))),d1=lmix(.42*1.9,TALL?17.5:15.5,o1)*(1+.05*Math.max(0,q-1));
+        const A=orbit(near,[Math.sin(an),mix(.02,-.10,up),Math.cos(an)],d1),B2=[mix(-11,-7,P(q2,0,4)),3.6+.25*q2,TALL?47:43],T2=[-1.5,6.2,0],z2=1-.13*pn-.035*Math.max(0,q2);
+        const p=mix3(A.p,mix3(T2,B2,z2),x),T=mix3(near,T2,x);return lens({p:mix3(p,mix3(T,p,.55),out),t:T,fov:mix(32,36,x),near:.02,roll:.05*Math.sin(P(q,0,4)*Math.PI),shift:[-.15*Math.min(1,Math.max(0,o1))*(1-out),0]},1.3,[0,mix(-.02,.03,x)])}};
+  }
+  // 4. Two hands, four swings: left, up together, right, down together. The camera snaps in on the beat and breathes out between.
+  if(t<b(7)){
+    const q=(t-b(6))/B,i=clamp(Math.floor(q+.3),0,3),pn=[0,1,2,3].reduce((s,j)=>Math.max(s,punch(t,b(6)+j*B)),0),L=[[-1,0],[0,1],[1,0],[0,-1]][i],x=E.crash(P(t,b(7)-.30,b(7)));
+    return{u:3.5,pulse:.5,bp:2*(q+4),ov:{light:1.1,warm:0,wake:1,ring:1,dawn:.12,exposure:1,mist:.6,fog:.8},hook:o=>{yes(o);o.dock.visible=false;hold(o.stick,hand(q,0));o.stickM()},after:o=>{o.stick2.visible=true;hold(o.stick2,hand(q,1));o.trail.visible=false;ribbons(o.stick.parent,q)},cam:()=>lens({...orbit(mix3([L[0]*pn*1.5,5.9+L[1]*pn*.9,20],[0,TALL?12.6:11.3,-2],E.i(x)),[.02,-.03*(1-x),1],lmix((TALL?26:22.5)-5.6*pn,TALL?24:20.4,x)),fov:34,roll:L[0]*pn*-.075,shift:[0,0]},mix(1.9,1.55,x),[0,0])};
+  }
+  // 5. The game: fills the frame, then the pull-back shows it as a screen in the ring above the crowd.
+  if(t<b(9)){
+    const p=P(t,b(7),b(8)),k=E.back(P(t,b(8)-.16,b(8)+.42)),y=TALL?12.6:11.3,full=SH/2/Math.tan(16*Math.PI/180),x=E.crash(P(t,b(9)-.32,b(9)));screen.visible=true;screen.material.uniforms.s.value=gameB&&t>=b(8)?gameB.t:game.t;screen.material.uniforms.r.value=.001+.5*Math.min(1,Math.max(0,k));
+    const d0=full*.985*(1-.09*p),d1=(TALL?47:43)*(1-.05*P(t,b(8)+.4,b(9)-.3)),d=lmix(lmix(d0,d1,k),3,x);
+    return{u:4.0,pulse,ov:{light:.6,warm:0,wake:1,ring:1,dawn:.15,watch:0,swing:0,back:1,exposure:1,mist:.6,dim:1},hook:noStick,cam:()=>{const c={...orbit(mix3([0,y,-2],[0,y-2.6,-2],Math.min(1,Math.max(0,k))*(1-x)),[.16*k*(1-x),.02*k*(1-x),1],d),fov:32,shift:[-.13*Math.max(0,k)*(1-x),0]};if(TALL){c.shift=[0,.10*Math.max(0,k)*(1-x)]}return c}};
+  }
+  // 6. The watch: close, quiet, one heartbeat at a time. Then into the pulse wave and out in the app.
+  if(t<b(10)){
+    const a=E.back(P(t,b(9)-.05,b(9)+.4)),q=P(t,b(9),b(10)-.4),x=E.crash(P(t,b(10)-.40,b(10))),h=((t-b(9)-.18)/.625)%1,hb=t>b(9)+.18?Math.exp(-h*7):0;
+    return{u:4.5,pulse:.5,ov:{light:.9,warm:0,wake:1,watch:1,ring:1,dawn:.17,dim:.5,exposure:1},hook:yes,after:o=>{o.watch.root.scale.multiplyScalar(1+.012*hb)},cam:o=>{const c=wp(o.watch.root,0,0,.04),w=wp(o.watch.root,.0,-.168,.05);const T=mix3(c,w,E.o(x)),n=mix3([.0,.03,1],[-.33,.07,1],E.s(x));
+      return lens({...orbit(T,n,lmix(lmix(30,14.6,a)*(1-.20*E.s(q)),.55,x)),fov:32,near:.05,shift:[-.17*(1-x),0]},1.5,[0,-.09*(1-x)])}};
+  }
+  if(t<b(11)){
+    const k=E.back(P(t,b(10)-.03,b(10)+.45)),q=P(t,b(10)+.4,b(11)),x=E.crash(P(t,b(11)-.24,b(11))),z=24,cx=0,cy=6;phone(bio,cx,cy,z,-.0);
+    const py=y=>cy+PH*(.5-y/2532);const T=mix3([cx,py(1310),z],[cx,cy,z],Math.min(1,Math.max(0,k)));
+    return{u:4.5,pulse:.5,ov:{light:.5,warm:0,wake:1,watch:0,ring:1,dawn:.18,dim:.55,exposure:.9},hook:noStick,cam:()=>lens({...orbit(T,[-.38*k,.03,1],lmix(lmix(.8,TALL?23:18.8,k)*(1-.06*q),40,x)),fov:32,near:.05,shift:[-.19*Math.max(0,k),0]},1.38,[0,.16*Math.max(0,k)])};
+  }
+  // 7. Glimo, then into the glowing tummy.
+  if(t<b(12)){
+    const a=E.back(P(t,b(11)-.05,b(11)+.42)),q=P(t,b(11)+.3,b(12)-.4),x=E.crash(P(t,b(12)-.38,b(12)));
+    return{u:5.5,pulse:.5,bp:t/B,ov:{light:.9,warm:0,wake:1,glimo:1,ring:1,dawn:.24,dim:.6,exposure:TALL?mix(1,.42,E.s(x)):1},hook:o=>{noStick(o)},after:o=>{o.glimo.tummy.emissiveIntensity*=mix(1,.22,E.s(x))},cam:o=>{const m=glimoTummy(o),c=[m[0],m[1]+1.0,m[2]-1];
+      return lens({...orbit(mix3(c,m,E.o(x)),[mix(.24,.06,q),.03,1],lmix(lmix(26,14.2,a)*(1-.10*E.s(q)),.75,x)),fov:32,near:.05,shift:[.19*(1-x),0]},1.36,[0,-.17*(1-x)])}};
+  }
+  // 8. Out of the app's ring.
+  if(t<b(13)){
+    const k=E.back(P(t,b(12)-.02,b(12)+.5)),k1=Math.min(1,Math.max(0,k)),q=P(t,b(12)+.4,b(13)),z=24,cy=6,py=y=>cy+PH*(.5-y/2532),sp=E.o(P(t,b(12)+.12,b(12)+.7));
+    if(!TALL)phone(glm,-4.5*sp,cy-.45,z-1.4,.24*sp);phone(circ,(TALL?2.1:4.5)*sp,cy-.45,z-1.4,-.24*sp);phone(home,TALL?-1.7*sp:0,cy,z,TALL?.12*sp:0);circ.renderOrder=glm.renderOrder=1;home.renderOrder=2;home.material.uniforms.g.value=TALL?mix(.5,1,E.s(P(t,b(12)+.05,b(12)+.5))):1;
+    return{u:5.2,pulse:.5,ov:{light:.5,warm:0,wake:1,glimo:0,watch:0,ring:1,dawn:.26,dim:.6,exposure:.92},hook:noStick,cam:()=>lens({...orbit(mix3([-.0,py(769),z],[0,cy,z],k1),[.10*k,.02,1],lmix(.9,TALL?25:23.5,k)*(1-.05*q)),fov:32,near:.05,shift:[-.215*k1,0]},1.3,[0,-.07*k1])};
+  }
+  // 9. Powers of ten: one point of light, and out to an ocean of them. Then down through the ring.
+  if(t<b(14)-.35){
+    const k=E.io(P(t,b(13)+.06,25.62)),q=Math.max(0,t-25.62),far=[0,-4,TALL?-22:-14];
+    return{u:.9,pulse,ov:{light:mix(.45,1.35,E.o(P(k,.25,.7))),warm:0,wake:1.5*E.s(P(k,.18,.8)),form:0,ring:1,dawn:.10,mist:mix(.5,.12,k),fog:mix(.7,.22,k),exposure:mix(1.1,1.32,k),dim:2.1},hook:o=>{yes(o);env(o,mix(.10,1,P(k,.1,.45)));o.M.led.color.multiplyScalar(mix(.22,1,P(k,.55,.8)))},after:o=>{o.key.intensity*=mix(.15,1,P(k,.1,.45));o.pl.intensity*=mix(.05,1,P(k,.1,.45))},cam:o=>{const T=wp(o.stick,0,2.45,0);return lens({...orbit(mix3(T,far,E.i(k)),[mix(0,.12,k),mix(.0,.62,E.s(k)),1],lmix(TALL?1.5:.95,185,k)*(1+.02*q)),fov:32,near:.01},1.25,[0,0])}};
+  }
+  const x=P(t,b(14)-.35,b(14)),e=E.crash(x),q=Math.max(0,t-b(14)),land=q>0?1-.05*Math.exp(-q*6)*Math.sin(q*12):1;
+  // flight path: high over the sea, through the middle of the G, and to rest in front of the second plinth
+  const A=orbit([0,-4,TALL?-22:-14],[.12,.62,1],185*1.006).p,G=[0,9.4,4],Z=[0,4.6,TALL?-9.5:-13.6],pth=e<.5?mix3(A,G,E.o(e*2)):mix3(G,Z,E.o(e*2-1)*land),tg=mix3([0,-4,-14],[0,5.35,-34],E.o(Math.min(1,e*1.6)));
+  const push=1.15*E.s(P(t,b(14)+.1,30))*1.3;
+  return{u:.9,pulse:pulse*(1-P(t,28.5,29.8)),ov:{light:1.25,warm:0,wake:mix(1.5,1,x),form:0,ring:1,dawn:mix(.10,.36,E.s(x)),mist:mix(.12,.5,x),fog:mix(.22,.6,x),exposure:mix(1.32,1.02,x),dim:mix(2.1,.7,x)},hook:o=>{yes(o);const s=4.6;o.stick.position.x+=s;o.stick.position.z-=34;o.dock.position.x+=s;o.dock.position.z-=34;o.stickM()},cam:()=>{const X=TALL?4.6*E.s(x):0;return lens({p:[pth[0]+X,pth[1],pth[2]-push],t:[tg[0]+X,tg[1],tg[2]],fov:32,near:.05},1.35,[0,-.10*x])}};
+}
+// sub-frames per picture: only the fast moves get motion blur
+const FAST=[[3.28,3.78,30],[3.78,3.95,10],[b(3)-.34,b(3)+.3,12],[7.02,7.75,20],[7.75,8.1,8],[b(5)-.35,b(5)+.2,14],[b(6)-.2,b(6),12],[b(6),b(7),7],[b(7)-.32,b(7)+.04,22],[b(8)-.18,b(8)+.45,10],[b(9)-.34,b(9)+.42,22],[b(10)-.42,b(10)+.46,22],[b(11)-.26,b(11)+.44,22],[b(12)-.4,b(12)+.6,22],[24.5,25.6,14],[b(14)-.37,b(14)+.3,24]];
+window.seek=async t=>{
+  t=Math.min(t,29.99);tl.seek(t+1e-4,false);
+  if(gameB&&t>=b(8)-.02&&t<b(9)+.02)await gameB.at(Math.round(Math.max(0,t-b(8))*30));else if(t>=b(7)-.02&&t<b(9)+.02)await game.at(Math.round(Math.max(0,t-b(7))*30));
+  await F.render(t+1e-4,shot,(FAST.find(f=>t>=f[0]&&t<=f[1])||[0,0,1])[2]);
+};
+window.film=F;for(const t of[1,9,14,17.5,21.5,23])await window.seek(t);window.ready=true;
+</script>

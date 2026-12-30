@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GlowMotion: Move with the light</title>
+<meta name="description" content="GlowMotion: A Light Stick Rhythm Exergame with Smartwatch Monitoring and AI Assistant for Relapse Prevention in Schizophrenia. An add-on to medication and psychiatric care.">
+<meta name="theme-color" content="#0A0718">
+<link rel="canonical" href="https://glowmotion-id.web.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GlowMotion: Move with the light">
+<meta property="og:description" content="A light stick rhythm exergame with smartwatch monitoring and an AI assistant, designed to support relapse prevention in schizophrenia.">
+<meta property="og:image" content="https://glowmotion-id.web.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://glowmotion-id.web.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/app-icon.png">
+<link rel="preload" href="./assets/fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/site.css">
+<script>document.documentElement.className='js loading'</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#more">Skip the experience, go to films, evidence and downloads</a>
+
+<div class="stage" aria-hidden="true"><canvas id="gl"></canvas><div class="scrim"></div><i class="sweep" id="sweep"></i></div>
+
+<div id="loader" class="loader" role="status" aria-live="polite">
+  <span class="loader__light" aria-hidden="true"></span>
+  <p><span id="loadText">Waking the light</span> <b id="loadPct">0%</b></p>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#hero" aria-label="GlowMotion, back to the start"><img class="full" src="./assets/logo-light.svg" alt="GlowMotion" width="108" height="26"><img class="mk" src="./assets/mark-light.svg" alt="" width="30" height="30"></a>
+  <nav aria-label="Main">
+    <a href="#more" id="skipBtn">Skip</a>
+    <a href="./app/" class="nav__app">App</a>
+    <button type="button" id="soundBtn" class="ambi" aria-pressed="false">Ambience off</button>
+    <button type="button" id="chatBtn" aria-haspopup="dialog" aria-expanded="false"><span class="ask">Ask </span>Glimo</button>
+    <span class="fxc" role="group" aria-label="Effects"><button type="button" id="fxFull" data-fx="none" aria-pressed="true">Full</button><button type="button" id="fxCalm" data-fx="none" aria-pressed="false">Calm</button></span>
+    <button type="button" id="muteBtn" class="mute" data-fx="none" aria-pressed="false" aria-label="Mute all sound"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
+    <a href="./play/" class="nav__play">Play</a>
+  </nav>
+</header>
+
+<nav class="beats" id="beats" aria-label="Story"></nav>
+
+<main id="story">
+  <section class="act" id="hero" data-name="Start"><div class="act__in">
+    <div class="copy">
+      <h1>Every light has&nbsp;a&nbsp;rhythm.</h1>
+      <div class="row"><a class="pill" id="raiseBtn" href="#problem" data-go="problem">Raise the light</a><button type="button" class="pill ambi ambi--m" aria-pressed="false">Ambience off</button></div>
+    </div>
+    <p class="aside">GlowMotion is a light stick rhythm exergame with smartwatch monitoring and an AI assistant, designed to support relapse prevention in schizophrenia.</p>
+  </div></section>
+
+  <section class="act" id="problem" data-name="Why"><div class="act__in">
+    <div class="slides">
+      <div class="copy slide" data-in="0" data-out=".22"><h2>Some rhythms are hard to&nbsp;keep alone.</h2></div>
+      <div class="copy slide" data-in=".24" data-out=".45"><p class="fact"><b>1 in 300</b> people live with&nbsp;schizophrenia.</p><p class="note">About 27 million worldwide. There are 300 lights on this water. One is amber. <cite>WHO</cite></p></div>
+      <div class="copy slide" data-in=".47" data-out=".67"><p class="fact"><b>Two in three</b> receive no specialist care.</p><p class="note">More than two out of three people with psychosis. The bright lights are the people who are reached. <cite>WHO</cite></p></div>
+      <div class="copy slide" data-in=".69" data-out="1"><p class="fact"><b>81.9%</b> relapse within five years.</p><p class="note">Cumulative first relapse after recovery from a first episode. Each dimmed light is one of them. <cite>Robinson et al., 1999</cite></p></div>
+    </div>
+  </div></section>
+
+  <section class="act" id="raise" data-name="Controller"><div class="act__in">
+    <div class="copy"><h2>Raise the light.</h2><p class="lede">The GlowStick Controller: 310 mm of frosted light, a motion sensor that reads 100 times a second, and a grip made for swinging.</p><p class="note">Design specification. No physical prototype has been tested yet.</p></div>
+    <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+    <ul class="labels" id="labels">
+      <li data-part="tube" data-side="up"><b>Light tube</b><span>Frosted cylinder, 180 × 30 mm</span></li>
+      <li data-part="core" data-side="down"><b>RGB LED core</b><span>Cyan to violet to magenta</span></li>
+      <li data-part="collar" data-side="up"><b>Collar</b><span>Polished chrome over a cyan ring</span></li>
+      <li data-part="shell" data-side="down"><b>One button</b><span>Pink ring, three status lights</span></li>
+      <li data-part="board" data-side="up"><b>ESP32-S3 and 6-axis IMU</b><span>Motion at 100 Hz over Bluetooth LE</span></li>
+      <li data-part="motor" data-side="down"><b>Vibration motor</b><span>A soft tap on every beat</span></li>
+      <li data-part="battery" data-side="up"><b>Li-Po battery, 1000 mAh</b><span>Design target: 6 hours</span></li>
+      <li data-part="grip" data-side="down"><b>Ribbed grip</b><span>Rubber, made not to slip</span></li>
+      <li data-part="cap" data-side="up"><b>Base cap</b><span>Drops straight into the dock</span></li>
+      <li data-part="dock" data-side="down"><b>Charging dock</b><span>95 mm disc, glowing rim</span></li>
+    </ul>
+  </div></section>
+
+  <section class="act" id="swing" data-name="Swing"><div class="act__in">
+    <div class="swingpad" id="swingpad" tabindex="0" role="application" aria-label="Swing practice. Use the arrow keys to swing left, up, right and down as each ring closes."></div>
+    <div class="copy"><h2>Swing it on&nbsp;the&nbsp;beat.</h2><p class="lede">Notes arrive in four lanes: left, up, right, down. Reach each circle as its ring closes.</p>
+      <p class="hud" id="hud" aria-live="off"><b id="hudMain">Move your pointer to take the light</b><span id="hudSub">Arrow keys work too. No score to lose here.</span></p></div>
+  </div></section>
+
+  <section class="act" id="measure" data-name="Watch"><div class="act__in">
+    <div class="copy copy--panel"><h2>The watch measures.</h2>
+      <p class="lede">Digital biomarkers from a commercial smartwatch, each compared with your own usual, never with anyone else&rsquo;s.</p>
+      <div class="tiles" id="tiles"></div>
+      <div class="effort"><label for="effort">Session heart rate <output id="effortOut">96 BPM</output></label>
+        <input type="range" id="effort" min="60" max="178" value="96" aria-describedby="effortMsg">
+        <div class="zone" aria-hidden="true"><i></i></div>
+        <p id="effortMsg" class="note" aria-live="polite"></p></div>
+      <p class="fine">Simulated data, example age 30, HRmax = 208 &minus; 0.7 × age. <b>Taking heart-rate-lowering medicine, such as a beta blocker?</b> This formula can push too hard. Use a limit set by your clinician.</p>
+    </div>
+  </div></section>
+
+  <section class="act" id="understand" data-name="Glimo"><div class="act__in act__in--right">
+    <div class="copy copy--panel"><h2>Glimo understands your&nbsp;normal.</h2>
+      <div class="ews" id="ews"></div>
+      <p class="fine">A conversation starter, not a prediction. &ldquo;Reach out&rdquo; is not more danger than &ldquo;Watch&rdquo;, only a different next step. Simulated demo, not clinically validated, not medical advice.</p>
+    </div>
+  </div></section>
+
+  <section class="act" id="reach" data-name="Reach out"><div class="act__in">
+    <div class="copy copy--panel"><h2>Then a person reaches&nbsp;out.</h2>
+      <p class="lede">Glimo never diagnoses and never changes medication. With consent, it tells someone who can help.</p>
+      <div class="msg" id="msg">
+        <p class="msg__to">To: a caregiver or clinician you choose</p>
+        <p class="msg__body">&ldquo;Sleep has been shorter than usual for five nights and practice timing has drifted. A call today could help.&rdquo;</p>
+        <label class="check"><input type="checkbox" id="consent"> <span>I agree to share this summary</span></label>
+        <button type="button" class="pill" id="sendMsg" disabled>Send simulated message</button>
+        <p class="note" id="msgState" aria-live="polite">You see it first. Nothing leaves without your consent.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="act" id="dawn" data-name="Dawn"><div class="act__in">
+    <div class="copy"><h2>Move with the&nbsp;light.</h2><div class="row"><a class="pill pill--solid" href="./play/">Play the game</a><a class="pill" href="./app/">Open the app</a></div></div>
+    <p class="aside">An add-on to medication and psychiatric care. Never a replacement.</p>
+  </div></section>
+</main>
+
+<div class="day" id="more" tabindex="-1">
+  <section class="wrap intro">
+    <p class="big">GlowMotion turns ten to fifteen minutes of guided movement into something you want to repeat, and turns the signals around it into an early, human conversation.</p>
+    <ol class="loop">
+      <li><b>Move</b><span>Three rhythm sessions a week, 10 to 15 minutes. Tempo adapts to keep effort moderate.</span></li>
+      <li><b>Measure</b><span>The watch reads heart rate, HRV, sleep and activity. The controller reads timing.</span></li>
+      <li><b>Understand</b><span>Glimo compares each signal with the person&rsquo;s own baseline and shows what is different this week.</span></li>
+      <li><b>Reach out</b><span>With consent, a caregiver or clinician hears early. People make every decision.</span></li>
+    </ol>
+  </section>
+
+  <section class="appsec" id="app" aria-labelledby="h-app"><div class="appsec__in">
+    <div class="appsec__copy">
+      <h2 id="h-app">Your light, in&nbsp;your&nbsp;pocket.</h2>
+      <p>The companion app holds it all together: your day, your digital biomarkers, the game, Glimo, and the circle of people you choose.</p>
+      <div class="apptabs" id="appTabs" role="tablist" aria-label="App screens"></div>
+      <p class="appnote" id="appNote" aria-live="polite"></p>
+      <a class="pill pill--solid" href="./app/">Open the app</a>
+      <p class="fine">Demo app. All data in it is simulated.</p>
+    </div>
+    <div class="phone" id="phone"><div class="phone__screen" id="phoneScreen" role="tabpanel" aria-label="App screen"></div></div>
+  </div></section>
+
+  <section class="wrap" aria-labelledby="h-films">
+    <h2 id="h-films">Films</h2>
+    <div class="films">
+      <figure><video controls preload="none" playsinline poster="./assets/img/poster_showreel.webp"><source src="./media/GlowMotion_Showreel.mp4" type="video/mp4"></video><figcaption>Showreel</figcaption></figure>
+      <figure><video controls preload="none" playsinline poster="./assets/img/poster_profile.webp"><source src="./media/GlowMotion_CompanyProfile.mp4" type="video/mp4"></video><figcaption>Company profile</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-spec">
+    <h2 id="h-spec">What it is made of</h2>
+    <p class="sub">These are design targets for a concept. No physical prototype, patient trial or user test has been completed.</p>
+    <div class="specs">
+      <div class="spec spec--ctl"><h3>GlowStick Controller</h3><dl><div><dt>Length</dt><dd>310 mm</dd></div><div><dt>Mass, target</dt><dd>220 g</dd></div><div><dt>Motion</dt><dd>6-axis, 100 Hz</dd></div><div><dt>Radio</dt><dd>ESP32-S3, BLE</dd></div><div><dt>Battery, target</dt><dd>6 h, 1000 mAh</dd></div></dl></div>
+      <div class="spec spec--watch"><h3>Smartwatch</h3><dl><div><dt>Device</dt><dd>Commercial watch</dd></div><div><dt>Always</dt><dd>Heart rate, HRV, sleep, activity</dd></div><div><dt>Where supported</dt><dd>SpO<sub>2</sub>, skin temperature</dd></div></dl></div>
+      <div class="spec"><h3>Game</h3><dl><div><dt>Session</dt><dd>10&ndash;15 min</dd></div><div><dt>Rhythm</dt><dd>3 per week</dd></div><div><dt>Effort zone</dt><dd>64&ndash;76% HRmax</dd></div><div><dt>Safety stop</dt><dd>Cool-down above 85%</dd></div><div><dt>Heart medicine</dt><dd>Limit set by a clinician</dd></div></dl></div>
+      <div class="spec"><h3>Glimo</h3><dl><div><dt>Check-in</dt><dd>1 minute a day</dd></div><div><dt>Score</dt><dd>0&ndash;100, how different from usual</dd></div><div><dt>Compares with</dt><dd>Your own baseline</dd></div><div><dt>Decides</dt><dd>Nothing. People do.</dd></div></dl></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="gallerySec" aria-labelledby="h-gal">
+    <h2 id="h-gal">Gallery</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-ev">
+    <h2 id="h-ev">What the evidence says, and what it does not</h2>
+    <div class="evidence">
+      <p><b>Movement helps symptoms.</b> Across 22 studies, exercise reduced negative symptoms by a small to medium amount (g = 0.434), with low-quality evidence <a href="#r3">[3]</a>. In 32 trials, aerobic exercise showed a larger effect (SMD &minus;0.79), with low to moderate certainty <a href="#r4">[4]</a>.</p>
+      <p><b>Change often shows early.</b> Smartphone data held 2.12 times more anomalies in the month before a relapse <a href="#r5">[5]</a>.</p>
+      <p><b>Medication matters most.</b> Stopping antipsychotic medication raised relapse risk almost five times (HR 4.89) <a href="#r2">[2]</a>. That is why GlowMotion supports treatment and never replaces it.</p>
+      <p><b>What is not known.</b> Direct evidence that exercise prevents relapse is limited, and GlowMotion itself has not been tested with patients.</p>
+    </div>
+    <h3 class="simh">What our simulations show</h3>
+    <p class="sub sub--sim">Computer simulations only, with virtual people and synthetic motion. No patients, no users, no prototype.</p>
+    <div class="sims">
+      <div class="sim"><p class="sim__n"><span>41.3%</span> <i aria-hidden="true">&rarr;</i><span class="vh"> to </span> 88.3%</p><h4>Time in the heart-rate zone</h4><p>Fixed tempo compared with adaptive tempo. With beta blockers the age formula pushed too hard: 19.3% of session time above 85% of true maximum, against 0.3% with a clinician-set limit.</p></div>
+      <div class="sim"><p class="sim__n">97.3% <small>precision</small><br>91.9% <small>recall</small></p><h4>Swing detection, no tremor</h4><p>With severe tremor, precision falls to 55.8%. That needs work before anyone relies on it.</p></div>
+      <div class="sim"><p class="sim__n">0.57 <small>AUROC</small></p><h4>The Early-Warning Score is weak</h4><p>Chance is 0.50, so it cannot predict relapse. We use it only to show how different a week is from a person&rsquo;s usual, and to start a conversation.</p></div>
+    </div>
+    <ol class="refs">
+      <li id="r1">World Health Organization. Schizophrenia: fact sheet. <a href="https://www.who.int/news-room/fact-sheets/detail/schizophrenia" rel="noopener">who.int</a></li>
+      <li id="r2">Robinson D, Woerner MG, Alvir JM, et al. Predictors of relapse following response from a first episode of schizophrenia or schizoaffective disorder. Arch Gen Psychiatry. 1999;56(3):241&ndash;247.</li>
+      <li id="r3">Vogel JS, van der Gaag M, Slofstra C, et al. The effect of mind-body and aerobic exercise on negative symptoms in schizophrenia: a meta-analysis. Psychiatry Res. 2019;279:295&ndash;305.</li>
+      <li id="r4">Wang Z, Li J, Wang L, Wei Q. Comparative effects of exercise modalities on negative symptoms in schizophrenia: a systematic review and network meta-analysis of 32 RCTs. Psychiatry Res. 2025;352:116665.</li>
+      <li id="r5">Cohen A, Naslund JA, Chang S, et al. Relapse prediction in schizophrenia with smartphone digital phenotyping during COVID-19: a prospective, three-site, two-country, longitudinal study. Schizophrenia. 2023;9:6.</li>
+    </ol>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-dl">
+    <h2 id="h-dl">Take it with you</h2>
+    <ul class="downloads">
+      <li><a href="./downloads/GlowMotion_Paper.pdf" download><b>Full paper</b><span>PDF</span></a></li>
+      <li><a href="./downloads/GlowMotion_Poster.pdf" download><b>Poster</b><span>PDF</span></a></li>
+      <li><a href="./downloads/GlowMotion_Brochure.pdf" download><b>Brochure</b><span>PDF</span></a></li>
+      <li><a href="./downloads/glimo_statue_100mm.stl" download><b>Glimo statue, 100 mm</b><span>STL for 3D printing</span></a></li>
+    </ul>
+  </section>
+
+  <section class="help" id="help" aria-labelledby="h-help"><div class="wrap">
+    <h2 id="h-help">Need help now?</h2>
+    <p>If you or someone near you may be in danger, contact a person, not this site. In Indonesia call <a href="tel:119">119, extension 8</a>. Elsewhere, call your local emergency number. For anything about treatment, contact your clinician.</p>
+  </div></section>
+
+  <footer class="wrap foot">
+    <img src="./assets/logo.svg" alt="GlowMotion" width="170" height="41">
+    <div><p>GlowMotion: A Light Stick Rhythm Exergame with Smartwatch Monitoring and AI Assistant for Relapse Prevention in Schizophrenia</p>
+    <p>8th AISEEF 2027, Universitas Diponegoro, Semarang, Indonesia. [Team Leader], [Team Members], [Supervisor], [Institution], [Contact Email]</p>
+    <p>Nothing you type or move on this page is stored or sent.</p></div>
+    <a class="pill pill--ink" href="#hero" data-go="hero">Back to the sea</a>
+  </footer>
+</div>
+
+<section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+  <header><span class="chat__glow" aria-hidden="true"></span><div><h2 id="chatTitle">Chat with Glimo</h2><p>Rule-based demo running in your browser. Nothing is stored or sent.</p></div><button type="button" id="chatClose" aria-label="Close chat">&times;</button></header>
+  <div class="chat__log" id="chatLog" role="log" aria-live="polite" tabindex="0"></div>
+  <div class="chat__quick" id="chatQuick"></div>
+  <form id="chatForm" autocomplete="off"><label class="vh" for="chatInput">Message</label><input id="chatInput" type="text" maxlength="400" placeholder="Write to Glimo"><button type="submit">Send</button></form>
+  <p class="chat__help">In danger? Indonesia: <a href="tel:119">119 ext 8</a>. Elsewhere: local emergency number.</p>
+</section>
+
+<dialog id="lightbox" aria-label="Image viewer"><button type="button" aria-label="Close image">&times;</button><img alt=""></dialog>
+<noscript><style>.loader,.beats,#gallerySec{display:none}</style></noscript>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

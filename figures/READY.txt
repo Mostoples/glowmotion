@@ -1,0 +1,1 @@
+data.json and fig_*.png/svg final, 2026-12-30 06:23. data.json sha256: 8be18f29da89a074. All results are simulated (in silico).

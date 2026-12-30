@@ -1,0 +1,5 @@
+FINAL. All data shown is simulated; keep the "Simulated data" chip visible.
+390x844 @3x: home, biomarkers, play, glimo, circle (main five), glimo_score, checkin, biomarkers_detail
+1440x900 @2x: desktop
+Score wording: "how different this week is from your usual", a conversation starter. Bands are next steps, not danger levels.
+Tour for video: ../?demo=1&hour=17 (about 21 s, see ../README.md)

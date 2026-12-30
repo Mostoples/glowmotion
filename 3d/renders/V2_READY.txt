@@ -1,0 +1,2 @@
+v2 FINAL stills ready 2026-12-30: stick_hero, stick_exploded, watch, system, glimo_hero, glimo_turn (transparent PNG) + scene_stick_dark, scene_glimo_dark (3840x2160). keychain.png, GLBs and animations follow. Watch in system/scene shots is shown enlarged (1.68x), as in the reference: not a scale drawing.
+keychain.png, GLBs (emission fixed) and 3d/anim/*.mp4 are final too.

@@ -1,0 +1,647 @@
+{
+ "robinson": {
+  "source": "PubMed",
+  "pmid": 10078501,
+  "doi": "10.1001/archpsyc.56.3.241",
+  "authors": [
+   "Robinson D",
+   "Woerner MG",
+   "Alvir JM",
+   "Bilder R",
+   "Goldman R",
+   "Geisler S",
+   "Koreen A",
+   "Sheitman B",
+   "Chakos M",
+   "Mayerhoff D",
+   "Lieberman JA"
+  ],
+  "title": "Predictors of relapse following response from a first episode of schizophrenia or schizoaffective disorder",
+  "journal": "Archives of general psychiatry",
+  "volume": "56",
+  "issue": "3",
+  "pages": "241-7",
+  "elocation": "",
+  "year": "1999"
+ },
+ "ascher": {
+  "source": "PubMed",
+  "pmid": 20059765,
+  "doi": "10.1186/1471-244X-10-2",
+  "authors": [
+   "Ascher-Svanum H",
+   "Zhu B",
+   "Faries DE",
+   "Salkever D",
+   "Slade EP",
+   "Peng X",
+   "Conley RR"
+  ],
+  "title": "The cost of relapse and the predictors of relapse in the treatment of schizophrenia",
+  "journal": "BMC psychiatry",
+  "volume": "10",
+  "issue": "",
+  "pages": "2",
+  "elocation": "doi: 10.1186/1471-244X-10-2",
+  "year": "2010"
+ },
+ "vogel": {
+  "source": "PubMed",
+  "pmid": 30879703,
+  "doi": "10.1016/j.psychres.2019.03.012",
+  "authors": [
+   "Vogel JS",
+   "van der Gaag M",
+   "Slofstra C",
+   "Knegtering H",
+   "Bruins J",
+   "Castelein S"
+  ],
+  "title": "The effect of mind-body and aerobic exercise on negative symptoms in schizophrenia: A meta-analysis",
+  "journal": "Psychiatry research",
+  "volume": "279",
+  "issue": "",
+  "pages": "295-305",
+  "elocation": "doi: 10.1016/j.psychres.2019.03.012",
+  "year": "2019"
+ },
+ "wang": {
+  "source": "PubMed",
+  "pmid": 40812252,
+  "doi": "10.1016/j.psychres.2025.116665",
+  "authors": [
+   "Wang Z",
+   "Li J",
+   "Wang L",
+   "Wei Q"
+  ],
+  "title": "Comparative Effects of Exercise Modalities on Negative Symptoms in Schizophrenia: A Systematic Review and Network Meta-analysis of 32 RCTs",
+  "journal": "Psychiatry research",
+  "volume": "352",
+  "issue": "",
+  "pages": "116665",
+  "elocation": "doi: 10.1016/j.psychres.2025.116665",
+  "year": "2025"
+ },
+ "firth": {
+  "source": "PubMed",
+  "pmid": 25650668,
+  "doi": "10.1017/S0033291714003110",
+  "authors": [
+   "Firth J",
+   "Cotter J",
+   "Elliott R",
+   "French P",
+   "Yung AR"
+  ],
+  "title": "A systematic review and meta-analysis of exercise interventions in schizophrenia patients",
+  "journal": "Psychological medicine",
+  "volume": "45",
+  "issue": "7",
+  "pages": "1343-61",
+  "elocation": "doi: 10.1017/S0033291714003110",
+  "year": "2015"
+ },
+ "dropout": {
+  "source": "PubMed",
+  "pmid": 26719106,
+  "doi": "10.1016/j.genhosppsych.2015.11.008",
+  "authors": [
+   "Vancampfort D",
+   "Rosenbaum S",
+   "Schuch FB",
+   "Ward PB",
+   "Probst M",
+   "Stubbs B"
+  ],
+  "title": "Prevalence and predictors of treatment dropout from physical activity interventions in schizophrenia: a meta-analysis",
+  "journal": "General hospital psychiatry",
+  "volume": "39",
+  "issue": "",
+  "pages": "15-23",
+  "elocation": "doi: 10.1016/j.genhosppsych.2015.11.008",
+  "year": "2016"
+ },
+ "videogames": {
+  "source": "PubMed",
+  "pmid": 33539561,
+  "doi": "10.1002/14651858.CD012844.pub2",
+  "authors": [
+   "Roberts MT",
+   "Lloyd J",
+   "Välimäki M",
+   "Ho GW",
+   "Freemantle M",
+   "Békefi AZ"
+  ],
+  "title": "Video games for people with schizophrenia",
+  "journal": "The Cochrane database of systematic reviews",
+  "volume": "2",
+  "issue": "2",
+  "pages": "CD012844",
+  "elocation": "doi: 10.1002/14651858.CD012844.pub2",
+  "year": "2021"
+ },
+ "heinbach": {
+  "source": "PubMed",
+  "pmid": 33081505,
+  "doi": "10.1080/13607863.2020.1832442",
+  "authors": [
+   "Heinbach M",
+   "Block A",
+   "Hubbard E",
+   "Cataldo J",
+   "Cooper B",
+   "Leutwyler H"
+  ],
+  "title": "Impact of exergames on psychiatric symptoms in older adults with serious mental illness",
+  "journal": "Aging & mental health",
+  "volume": "25",
+  "issue": "12",
+  "pages": "2229-2234",
+  "elocation": "doi: 10.1080/13607863.2020.1832442",
+  "year": "2021"
+ },
+ "dobbins": {
+  "source": "PubMed",
+  "pmid": 30586998,
+  "doi": "10.1080/13607863.2018.1544218",
+  "authors": [
+   "Dobbins S",
+   "Hubbard E",
+   "Flentje A",
+   "Dawson-Rose C",
+   "Leutwyler H"
+  ],
+  "title": "Play provides social connection for older adults with serious mental illness: A grounded theory analysis of a 10-week exergame intervention",
+  "journal": "Aging & mental health",
+  "volume": "24",
+  "issue": "4",
+  "pages": "596-603",
+  "elocation": "doi: 10.1080/13607863.2018.1544218",
+  "year": "2020"
+ },
+ "sync": {
+  "source": "PubMed",
+  "pmid": 29867416,
+  "doi": "10.3389/fnhum.2018.00193",
+  "authors": [
+   "Wilquin H",
+   "Delevoye-Turrell Y",
+   "Dione M",
+   "Giersch A"
+  ],
+  "title": "Motor Synchronization in Patients With Schizophrenia: Preserved Time Representation With Abnormalities in Predictive Timing",
+  "journal": "Frontiers in human neuroscience",
+  "volume": "12",
+  "issue": "",
+  "pages": "193",
+  "elocation": "doi: 10.3389/fnhum.2018.00193",
+  "year": "2018"
+ },
+ "dance": {
+  "source": "PubMed",
+  "pmid": 24092546,
+  "doi": "10.1002/14651858.CD006868.pub3",
+  "authors": [
+   "Ren J",
+   "Xia J"
+  ],
+  "title": "Dance therapy for schizophrenia",
+  "journal": "The Cochrane database of systematic reviews",
+  "volume": "2013",
+  "issue": "10",
+  "pages": "CD006868",
+  "elocation": "doi: 10.1002/14651858.CD006868.pub3",
+  "year": "2013"
+ },
+ "cueing": {
+  "source": "PubMed",
+  "pmid": 30271666,
+  "doi": "10.14336/AD.2017.1031",
+  "authors": [
+   "Ghai S",
+   "Ghai I",
+   "Effenberg AO"
+  ],
+  "title": "Effect of Rhythmic Auditory Cueing on Aging Gait: A Systematic Review and Meta-Analysis",
+  "journal": "Aging and disease",
+  "volume": "9",
+  "issue": "5",
+  "pages": "901-923",
+  "elocation": "doi: 10.14336/AD.2017.1031",
+  "year": "2018"
+ },
+ "eprev": {
+  "source": "PubMed",
+  "pmid": 36236643,
+  "doi": "10.3390/s22197544",
+  "authors": [
+   "Zlatintsi A",
+   "Filntisis PP",
+   "Garoufis C",
+   "Efthymiou N",
+   "Maragos P",
+   "Menychtas A",
+   "Maglogiannis I",
+   "Tsanakas P",
+   "Sounapoglou T",
+   "Kalisperakis E",
+   "Karantinos T",
+   "Lazaridi M",
+   "Garyfalli V",
+   "Mantas A",
+   "Mantonakis L",
+   "Smyrnis N"
+  ],
+  "title": "E-Prevention: Advanced Support System for Monitoring and Relapse Prevention in Patients with Psychotic Disorders Analyzing Long-Term Multimodal Data from Wearables and Video Captures",
+  "journal": "Sensors (Basel, Switzerland)",
+  "volume": "22",
+  "issue": "19",
+  "pages": "",
+  "elocation": "doi: 10.3390/s22197544",
+  "year": "2022"
+ },
+ "yan": {
+  "source": "PubMed",
+  "pmid": 40442361,
+  "doi": "10.1038/s41598-025-03856-1",
+  "authors": [
+   "Yan AY",
+   "Speed TJ",
+   "Taylor CO"
+  ],
+  "title": "Relapse prediction using wearable data through convolutional autoencoders and clustering for patients with psychotic disorders",
+  "journal": "Scientific reports",
+  "volume": "15",
+  "issue": "1",
+  "pages": "18806",
+  "elocation": "doi: 10.1038/s41598-025-03856-1",
+  "year": "2025"
+ },
+ "lamp": {
+  "source": "PubMed",
+  "pmid": 34994710,
+  "doi": "10.2196/30557",
+  "authors": [
+   "Vaidyam A",
+   "Halamka J",
+   "Torous J"
+  ],
+  "title": "Enabling Research and Clinical Use of Patient-Generated Health Data (the mindLAMP Platform): Digital Phenotyping Study",
+  "journal": "JMIR mHealth and uHealth",
+  "volume": "10",
+  "issue": "1",
+  "pages": "e30557",
+  "elocation": "doi: 10.2196/30557",
+  "year": "2022"
+ },
+ "cohen": {
+  "source": "PubMed",
+  "pmid": 36707524,
+  "doi": "10.1038/s41537-023-00332-5",
+  "authors": [
+   "Cohen A",
+   "Naslund JA",
+   "Chang S",
+   "Nagendra S",
+   "Bhan A",
+   "Rozatkar A",
+   "Thirthalli J",
+   "Bondre A",
+   "Tugnawat D",
+   "Reddy PV",
+   "Dutt S",
+   "Choudhary S",
+   "Chand PK",
+   "Patel V",
+   "Keshavan M",
+   "Joshi D",
+   "Mehta UM",
+   "Torous J"
+  ],
+  "title": "Relapse prediction in schizophrenia with smartphone digital phenotyping during COVID-19: a prospective, three-site, two-country, longitudinal study",
+  "journal": "Schizophrenia (Heidelberg, Germany)",
+  "volume": "9",
+  "issue": "1",
+  "pages": "6",
+  "elocation": "doi: 10.1038/s41537-023-00332-5",
+  "year": "2023"
+ },
+ "barnett": {
+  "source": "PubMed",
+  "pmid": 29511333,
+  "doi": "10.1038/s41386-018-0030-z",
+  "authors": [
+   "Barnett I",
+   "Torous J",
+   "Staples P",
+   "Sandoval L",
+   "Keshavan M",
+   "Onnela JP"
+  ],
+  "title": "Relapse prediction in schizophrenia through digital phenotyping: a pilot study",
+  "journal": "Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology",
+  "volume": "43",
+  "issue": "8",
+  "pages": "1660-1666",
+  "elocation": "doi: 10.1038/s41386-018-0030-z",
+  "year": "2018"
+ },
+ "empower": {
+  "source": "PubMed",
+  "pmid": 35569503,
+  "doi": "10.1016/S2215-0366(22)00103-1",
+  "authors": [
+   "Gumley AI",
+   "Bradstreet S",
+   "Ainsworth J",
+   "Allan S",
+   "Alvarez-Jimenez M",
+   "Aucott L",
+   "Birchwood M",
+   "Briggs A",
+   "Bucci S",
+   "Cotton SM",
+   "Engel L",
+   "French P",
+   "Lederman R",
+   "Lewis S",
+   "Machin M",
+   "MacLennan G",
+   "McLeod H",
+   "McMeekin N",
+   "Mihalopoulos C",
+   "Morton E",
+   "Norrie J",
+   "Schwannauer M",
+   "Singh SP",
+   "Sundram S",
+   "Thompson A",
+   "Williams C",
+   "Yung AR",
+   "Farhall J",
+   "Gleeson J"
+  ],
+  "title": "The EMPOWER blended digital intervention for relapse prevention in schizophrenia: a feasibility cluster randomised controlled trial in Scotland and Australia",
+  "journal": "The lancet. Psychiatry",
+  "volume": "9",
+  "issue": "6",
+  "pages": "477-486",
+  "elocation": "doi: 10.1016/S2215-0366(22)00103-1",
+  "year": "2022"
+ },
+ "crosscheck": {
+  "source": "PubMed",
+  "pmid": 28368138,
+  "doi": "10.1037/prj0000243",
+  "authors": [
+   "Ben-Zeev D",
+   "Brian R",
+   "Wang R",
+   "Wang W",
+   "Campbell AT",
+   "Aung MSH",
+   "Merrill M",
+   "Tseng VWS",
+   "Choudhury T",
+   "Hauser M",
+   "Kane JM",
+   "Scherer EA"
+  ],
+  "title": "CrossCheck: Integrating self-report, behavioral sensing, and smartphone use to identify digital indicators of psychotic relapse",
+  "journal": "Psychiatric rehabilitation journal",
+  "volume": "40",
+  "issue": "3",
+  "pages": "266-275",
+  "elocation": "doi: 10.1037/prj0000243",
+  "year": "2017"
+ },
+ "hrv": {
+  "source": "PubMed",
+  "pmid": 26729841,
+  "doi": "10.1192/bjp.bp.114.160762",
+  "authors": [
+   "Clamor A",
+   "Lincoln TM",
+   "Thayer JF",
+   "Koenig J"
+  ],
+  "title": "Resting vagal activity in schizophrenia: meta-analysis of heart rate variability as a potential endophenotype",
+  "journal": "The British journal of psychiatry : the journal of mental science",
+  "volume": "208",
+  "issue": "1",
+  "pages": "9-16",
+  "elocation": "doi: 10.1192/bjp.bp.114.160762",
+  "year": "2016"
+ },
+ "olz": {
+  "source": "PubMed",
+  "pmid": 30016331,
+  "doi": "10.1371/journal.pone.0199922",
+  "authors": [
+   "Tajiri M",
+   "Suzuki Y",
+   "Sugai T",
+   "Tsuneyama N",
+   "Someya T"
+  ],
+  "title": "Effects of olanzapine on resting heart rate in Japanese patients with schizophrenia",
+  "journal": "PloS one",
+  "volume": "13",
+  "issue": "7",
+  "pages": "e0199922",
+  "elocation": "doi: 10.1371/journal.pone.0199922",
+  "year": "2018"
+ },
+ "tanaka": {
+  "source": "PubMed",
+  "pmid": 11153730,
+  "doi": "10.1016/s0735-1097(00)01054-8",
+  "authors": [
+   "Tanaka H",
+   "Monahan KD",
+   "Seals DR"
+  ],
+  "title": "Age-predicted maximal heart rate revisited",
+  "journal": "Journal of the American College of Cardiology",
+  "volume": "37",
+  "issue": "1",
+  "pages": "153-6",
+  "elocation": "",
+  "year": "2001"
+ },
+ "acsm": {
+  "source": "PubMed",
+  "pmid": 21694556,
+  "doi": "10.1249/MSS.0b013e318213fefb",
+  "authors": [
+   "Garber CE",
+   "Blissmer B",
+   "Deschenes MR",
+   "Franklin BA",
+   "Lamonte MJ",
+   "Lee IM",
+   "Nieman DC",
+   "Swain DP"
+  ],
+  "title": "American College of Sports Medicine position stand. Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults: guidance for prescribing exercise",
+  "journal": "Medicine and science in sports and exercise",
+  "volume": "43",
+  "issue": "7",
+  "pages": "1334-59",
+  "elocation": "doi: 10.1249/MSS.0b013e318213fefb",
+  "year": "2011"
+ },
+ "ethics": {
+  "source": "PubMed",
+  "pmid": 35138261,
+  "doi": "10.2196/31146",
+  "authors": [
+   "Shen FX",
+   "Silverman BC",
+   "Monette P",
+   "Kimble S",
+   "Rauch SL",
+   "Baker JT"
+  ],
+  "title": "An Ethics Checklist for Digital Health Research in Psychiatry: Viewpoint",
+  "journal": "Journal of medical Internet research",
+  "volume": "24",
+  "issue": "2",
+  "pages": "e31146",
+  "elocation": "doi: 10.2196/31146",
+  "year": "2022"
+ },
+ "photo": {
+  "source": "PubMed",
+  "pmid": 18930180,
+  "doi": "10.1016/j.apergo.2008.08.005",
+  "authors": [
+   "Harding GF",
+   "Harding PF"
+  ],
+  "title": "Photosensitive epilepsy and image safety",
+  "journal": "Applied ergonomics",
+  "volume": "41",
+  "issue": "4",
+  "pages": "504-8",
+  "elocation": "doi: 10.1016/j.apergo.2008.08.005",
+  "year": "2010"
+ },
+ "sleep": {
+  "source": "PubMed",
+  "pmid": 33431090,
+  "doi": "10.1017/S0033291720004857",
+  "authors": [
+   "Meyer N",
+   "Joyce DW",
+   "Karr C",
+   "de Vos M",
+   "Dijk DJ",
+   "Jacobson NC",
+   "MacCabe JH"
+  ],
+  "title": "The temporal dynamics of sleep disturbance and psychopathology in psychosis: a digital sampling study",
+  "journal": "Psychological medicine",
+  "volume": "52",
+  "issue": "13",
+  "pages": "2741-2750",
+  "elocation": "doi: 10.1017/S0033291720004857",
+  "year": "2022"
+ },
+ "defs": {
+  "source": "PubMed",
+  "pmid": 38589213,
+  "doi": "10.1136/bmjhci-2023-100914",
+  "authors": [
+   "Macias Alonso AK",
+   "Hirt J",
+   "Woelfle T",
+   "Janiaud P",
+   "Hemkens LG"
+  ],
+  "title": "Definitions of digital biomarkers: a systematic mapping of the biomedical literature",
+  "journal": "BMJ health & care informatics",
+  "volume": "31",
+  "issue": "1",
+  "pages": "",
+  "elocation": "doi: 10.1136/bmjhci-2023-100914",
+  "year": "2024"
+ },
+ "panss": {
+  "source": "PubMed",
+  "pmid": 3616518,
+  "doi": "10.1093/schbul/13.2.261",
+  "authors": [
+   "Kay SR",
+   "Fiszbein A",
+   "Opler LA"
+  ],
+  "title": "The positive and negative syndrome scale (PANSS) for schizophrenia",
+  "journal": "Schizophrenia bulletin",
+  "volume": "13",
+  "issue": "2",
+  "pages": "261-76",
+  "elocation": "",
+  "year": "1987"
+ },
+ "digbio": {
+  "source": "Crossref",
+  "doi": "10.1038/s41746-022-00583-z",
+  "authors": [
+   "Vasudevan S",
+   "Saha A",
+   "Tarver ME",
+   "Patel B"
+  ],
+  "title": "Digital biomarkers: Convergence of digital health technologies and biomarkers",
+  "journal": "npj Digital Medicine",
+  "volume": "5",
+  "issue": "1",
+  "pages": "36",
+  "year": "2022",
+  "publisher": "Springer Science and Business Media LLC"
+ },
+ "riskesdas": {
+  "source": "Crossref",
+  "doi": "10.22435/jpppk.v3i1.1882",
+  "authors": [
+   "Idaiani S",
+   "Yunita I",
+   "Tjandrarini DH",
+   "Indrawati L",
+   "Darmayanti I",
+   "Kusumawardani N",
+   "Mubasyiroh R"
+  ],
+  "title": "Prevalensi Psikosis di Indonesia berdasarkan Riset Kesehatan Dasar 2018",
+  "journal": "Jurnal Penelitian dan Pengembangan Pelayanan Kesehatan",
+  "volume": null,
+  "issue": null,
+  "pages": "9-16",
+  "year": "2019",
+  "publisher": "Badan Penelitian dan Pengembangan Kesehatan"
+ },
+ "sus": {
+  "source": "Crossref",
+  "doi": "10.1201/9781498710411-35",
+  "authors": [],
+  "title": "SUS: A 'Quick and Dirty' Usability Scale",
+  "journal": "Usability Evaluation In Industry",
+  "volume": null,
+  "issue": null,
+  "pages": "207-212",
+  "year": "1996",
+  "publisher": "CRC Press"
+ },
+ "who": {
+  "source": "who.int page read 2026-12-30",
+  "url": "https://www.who.int/news-room/fact-sheets/detail/schizophrenia",
+  "page_date": "2026-09-11",
+  "authors": [
+   "World Health Organization"
+  ],
+  "title": "Schizophrenia: fact sheet"
+ }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GlowMotion Play | Move with the light</title>
+<meta name="description" content="Swing with the light. A short browser rhythm game that shows how GlowMotion works: controller, smartwatch biomarkers and AI assistant.">
+<meta name="theme-color" content="#0A0718">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/play.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
+</head>
+<body data-screen="load">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="shade" aria-hidden="true"></div>
+
+<main id="ui">
+  <section id="s-load" class="screen center"><img src="assets/mark-light.svg" alt="" width="72" height="72"><p id="loadmsg" role="status">Lighting the stage</p></section>
+
+  <section id="s-home" class="screen" hidden>
+    <a class="brand" href="../" aria-label="GlowMotion website"><img src="assets/logo-light.svg" alt="GlowMotion" width="176" height="42"></a>
+    <div class="hero">
+      <h1 tabindex="-1">Move with the light</h1>
+      <p class="lead">Two light sticks, one beat. Follow Nara, your dance coach, and see how the controllers, the smartwatch and the AI assistant work together.</p>
+      <div class="row"><button class="btn primary" data-act="tutorial" data-fx="impact">Meet Glimo <small>30 s tutorial</small></button><button class="btn" data-fx="nav" data-go="tracks">Choose a track</button></div>
+      <p class="fine">Heart rate and other watch data in this game are simulated. GlowMotion is a design concept that supports care. It is not a diagnostic device and does not replace treatment.</p>
+    </div>
+    <nav class="corner"><div class="fxbar"><button data-fxset="calm" aria-pressed="false" data-fx="none">Calm</button><button data-fxset="sound" aria-pressed="true" aria-label="Sound" data-fx="none"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="snd" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="mut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div><button class="link" data-fx="nav" data-go="settings">Settings</button><a class="link" href="../">About the project</a></nav>
+  </section>
+
+  <section id="s-tracks" class="screen panel" hidden>
+    <header><button class="back" data-fx="close" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 tabindex="-1">Choose a track</h2><div class="fxbar"><button data-fxset="calm" aria-pressed="false" data-fx="none">Calm</button><button data-fxset="sound" aria-pressed="true" aria-label="Sound" data-fx="none"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="snd" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="mut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div></header>
+    <div id="tracklist" class="tracks"></div>
+    <div class="opts">
+      <div class="opt"><div><b id="lbl-input">How do you want to swing?</b><p id="inputhint"></p></div>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-input" id="inputseg"><button role="radio" data-input="keys">Keys</button><button role="radio" data-input="touch">Tap lanes</button><button role="radio" data-input="swipe">Swipe</button><button role="radio" data-input="motion">Phone motion</button></div></div>
+      <div class="opt" id="viewrow"><div><b>What do you want to follow?</b><p>Your coach Nara with move cards, or the light road.</p></div><div class="seg" role="radiogroup" aria-label="View"><button role="radio" data-view="dance">Dance view</button><button role="radio" data-view="lane">Lane view</button></div></div>
+      <label class="opt"><span><b>Calm mode</b><p>Fewer notes, softer sound, less movement on screen.</p></span><input type="checkbox" class="switch" data-set="calm"></label>
+      <label class="opt"><span><b>One hand</b><p>One GlowStick for every note. Double notes become single notes, and the highest score stays the same.</p></span><input type="checkbox" class="switch" data-set="onehand"></label>
+      <label class="opt"><span><b>Seated</b><p>Play from a chair. Your coach sits down too, and arm swings are enough for every note.</p></span><input type="checkbox" class="switch" data-set="seated"></label>
+      <div class="opt" id="planrow"><div><b>Heart rate setup</b><p class="planline"></p></div><button class="btn small" data-act="setup">Change</button></div>
+    </div>
+  </section>
+
+  <section id="s-setup" class="screen panel narrow" hidden>
+    <header><button class="back" data-fx="close" id="setupback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 tabindex="-1">Before you start</h2><div class="fxbar"><button data-fxset="calm" aria-pressed="false" data-fx="none">Calm</button><button data-fxset="sound" aria-pressed="true" aria-label="Sound" data-fx="none"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="snd" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="mut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div></header>
+    <p id="fromapp" hidden></p>
+    <div class="opts">
+      <div class="opt"><div><b id="lbl-meds">Medicine that lowers heart rate?</b><p>For example a beta blocker.</p></div>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-meds" id="medseg"><button role="radio" data-fx="none" data-meds="yes">Yes</button><button role="radio" data-fx="none" data-meds="no">No</button><button role="radio" data-fx="none" data-meds="unsure">Not sure</button></div></div>
+      <label class="opt"><span><b>Limit set by my clinician (BPM, optional)</b><p>The heart rate you were told to stay below, 70 to 200.</p></span><input type="number" min="70" max="200" inputmode="numeric" data-fx="none" data-health="limit"></label>
+      <label class="opt"><span><b>Age (optional)</b><p>Used for the estimate HRmax = 208 &minus; 0.7 &times; age. Empty uses 30.</p></span><input type="number" min="10" max="100" inputmode="numeric" placeholder="30" data-fx="none" data-health="age"></label>
+    </div>
+    <p class="planline" id="setupplan" role="status"></p>
+    <div class="row"><button class="btn primary" id="setupgo">Done</button></div>
+    <p class="fine">These answers stay on this device and are forgotten when you close the page.</p>
+  </section>
+
+  <section id="s-motion" class="screen panel narrow" hidden>
+    <header><button class="back" data-fx="close" data-go="tracks" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 tabindex="-1">Swing with your phone</h2><div class="fxbar"><button data-fxset="calm" aria-pressed="false" data-fx="none">Calm</button><button data-fxset="sound" aria-pressed="true" aria-label="Sound" data-fx="none"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="snd" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="mut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div></header>
+    <p>One phone moves both GlowSticks on screen. The game senses only the phone, not two hands. Hold the phone upright and grip it firmly. Give yourself space, then make short, gentle swings. The sound tells you the beat, so you do not need to watch the screen.</p>
+    <div class="swingtest" aria-live="polite"><div id="swinglevel"><i></i></div><b id="swingdir">Not connected yet</b></div>
+    <p class="fine" id="motionmsg">Motion data is used only on this device to detect swings.</p>
+    <div class="row"><button class="btn primary" id="motionallow">Allow motion</button><button class="btn" data-fx="nav" data-go="tracks" id="motiondone" hidden>Use phone motion</button></div>
+  </section>
+
+  <section id="s-settings" class="screen panel" hidden>
+    <header><button class="back" data-fx="close" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 tabindex="-1">Settings</h2><div class="fxbar"><button data-fxset="calm" aria-pressed="false" data-fx="none">Calm</button><button data-fxset="sound" aria-pressed="true" aria-label="Sound" data-fx="none"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="snd" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="mut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div></header>
+    <div class="opts">
+      <label class="opt"><span><b>Volume</b></span><input type="range" min="0" max="100" data-set="volume"></label>
+      <label class="opt"><span><b>Calm mode</b><p>Fewer notes, softer sound, less movement on screen.</p></span><input type="checkbox" class="switch" data-set="calm"></label>
+      <label class="opt"><span><b>One hand</b><p>One GlowStick for every note. Double notes become single notes, and the highest score stays the same.</p></span><input type="checkbox" class="switch" data-set="onehand"></label>
+      <label class="opt"><span><b>Seated</b><p>Play from a chair. Your coach sits down too, and arm swings are enough for every note.</p></span><input type="checkbox" class="switch" data-set="seated"></label>
+      <label class="opt"><span><b>Any direction counts</b><p>A swing on the beat hits the note, whichever way you move.</p></span><input type="checkbox" class="switch" data-set="assist"></label>
+      <div class="opt"><div><b>Heart rate setup</b><p class="planline"></p></div><button class="btn small" data-act="setup">Change</button></div>
+      <label class="opt"><span><b>Graphics</b></span><select data-set="quality"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <div class="opt"><div><b>Timing check</b><p>Sound and swing feel out of step? Current offset: <span id="calval">0 ms</span></p></div><button class="btn small" data-fx="nav" data-go="calibrate">Start check</button></div>
+      <div class="opt"><div><b>Saved scores</b><p>Kept in this browser only.</p></div><button class="btn small" id="clearscores">Clear scores</button></div>
+    </div>
+  </section>
+
+  <section id="s-calibrate" class="screen panel narrow" hidden>
+    <header><button class="back" data-fx="close" data-go="settings" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 tabindex="-1">Timing check</h2><div class="fxbar"><button data-fxset="calm" aria-pressed="false" data-fx="none">Calm</button><button data-fxset="sound" aria-pressed="true" aria-label="Sound" data-fx="none"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="snd" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="mut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div></header>
+    <p id="calmsg">Press Start, listen to four clicks, then tap along: any key, or the circle.</p>
+    <button id="calpad" aria-label="Tap on the beat"><span id="calcount">Tap here</span></button>
+    <div class="row"><button class="btn primary" id="calstart">Start</button><button class="btn" id="calreset">Reset to 0</button></div>
+    <label class="opt"><span><b>Fine-tune</b> <span id="calval2">0 ms</span></span><input type="range" min="-200" max="300" step="5" data-set="offset"></label>
+  </section>
+
+  <section id="s-play" class="screen" hidden aria-label="Game">
+    <div class="hud-tl"><div id="score" aria-label="Score">0</div><div class="sub"><span id="acc">100%</span> accuracy</div>
+      <div class="demo"><span id="demolbl">Demo effort</span><div class="seg tiny" role="radiogroup" aria-labelledby="demolbl" id="effort"><button role="radio" data-effort="rest">Rest</button><button role="radio" data-effort="auto" aria-checked="true">Auto</button><button role="radio" data-effort="high">High</button><button role="radio" data-effort="max">Max</button></div></div></div>
+    <div class="hud-tr">
+      <button id="pausebtn" data-fx="close" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><div class="fxbar"><button data-fxset="calm" aria-pressed="false" data-fx="none">Calm</button><button data-fxset="sound" aria-pressed="true" aria-label="Sound" data-fx="none"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="snd" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="mut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+      <div class="watchwrap"><div class="watch" id="watch" role="img" aria-label="Simulated smartwatch">
+        <svg viewBox="0 0 150 178" aria-hidden="true"><defs><linearGradient id="arcg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF4FA3"/><stop offset=".5" stop-color="#a98bff"/><stop offset="1" stop-color="#4FE3FF"/></linearGradient></defs>
+          <path id="arcbg" fill="none" stroke="#2b2942" stroke-width="9" stroke-linecap="round"/><path id="arczone" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linecap="round"/><path id="arcfg" fill="none" stroke="url(#arcg)" stroke-width="9" stroke-linecap="round"/>
+          <text id="wbpm" x="75" y="76">84</text><text class="wl" x="75" y="92">BPM</text><path id="wave" fill="none" stroke="#4FE3FF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text class="whrv" x="75" y="163">HRV <tspan id="whrv">40</tspan> ms</text></svg>
+      </div><div class="wmeta"><b>Simulated</b><span id="wstate" role="status">Warming up</span></div></div>
+    </div>
+    <div id="bar"><i></i></div>
+    <div id="pop" aria-hidden="true"></div><div id="combo" aria-hidden="true"><b></b><span>combo</span></div>
+    <p id="caption" role="status" hidden></p>
+    <div id="cards" aria-hidden="true"><b>Next move</b><div class="run"></div><i class="frame"></i></div>
+    <div id="lanes" aria-hidden="true"></div>
+    <div id="cool" hidden><h2>Cool-down</h2><p id="coolmsg"></p><div class="breath"><i></i><b id="coolhr"></b></div></div>
+    <div id="count" aria-hidden="true"></div>
+  </section>
+
+  <section id="s-pause" class="screen center dialog" role="dialog" aria-modal="true" aria-labelledby="ph" hidden><div class="card"><div class="fxbar"><button data-fxset="calm" aria-pressed="false" data-fx="none">Calm</button><button data-fxset="sound" aria-pressed="true" aria-label="Sound" data-fx="none"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="snd" d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/><path class="mut" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div><h2 id="ph" tabindex="-1">Paused</h2><p>Take the time you need.</p><button class="btn primary" id="resume" data-fx="open">Resume</button><button class="btn" id="restart" data-fx="impact">Restart</button><button class="btn" id="quit">Choose a track</button><div class="seg" role="radiogroup" aria-label="View"><button role="radio" data-view="dance">Dance view</button><button role="radio" data-view="lane">Lane view</button></div><label class="opt"><span><b>Volume</b></span><input type="range" min="0" max="100" data-set="volume"></label></div></section>
+
+  <section id="s-results" class="screen panel wide" hidden></section>
+  <section id="s-error" class="screen center" hidden><div class="card"><h2>The 3D stage could not start</h2><p id="errmsg">This game needs WebGL 2. Try a current version of Chrome, Edge, Firefox or Safari.</p><a class="btn primary" href="../">Back to the website</a></div></section>
+</main>
+<div id="kiosk" hidden><span id="kioskmsg">Demo is playing itself.</span><button class="btn small" id="kioskplay">Play now</button><button class="btn small" id="kiosksound" hidden>Turn on sound</button></div>
+<noscript><p style="padding:2rem;color:#fff">This game needs JavaScript. <a href="../" style="color:#4FE3FF">Back to the GlowMotion website</a></p></noscript>
+<script type="module">
+import('./js/main.js').catch((e)=>{ console.warn(e); for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== 's-error'; });
+</script>
+</body>
+</html>

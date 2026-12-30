@@ -1,0 +1,103 @@
+<!doctype html><meta charset=utf8><link rel=icon href="data:,"><link rel=stylesheet href=common.css>
+<style>
+.ly{position:absolute;inset:0;visibility:hidden}#out,#dots{position:absolute;left:0;top:0}
+.sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,10,38,.66),rgba(18,10,38,.36) 34%,transparent 56%)}
+.fact{position:absolute;left:148px;top:690px;text-shadow:0 2px 30px rgba(20,10,40,.9)}.fact .big{font-size:118px;color:#FFC97A}.fact .cap{font-size:40px;color:#f3e9f6;margin-top:14px}
+.src{position:absolute;right:120px;top:826px;font-size:26px;font-weight:600;color:#ddd2ea}
+#loop{position:absolute;left:120px;top:92px;display:flex;gap:40px;font-size:30px;font-weight:700}
+.h{position:absolute;left:120px;top:230px;width:680px}.h .d{font-size:88px}.h .cap{color:#e6def5;margin-top:24px;width:600px}
+#bm{position:absolute;left:120px;top:400px;width:660px}.r{display:flex;align-items:center;gap:26px;height:92px;font-size:40px;font-weight:700}.r i{width:18px;height:18px;border-radius:9px}
+#zone{position:absolute;left:120px;top:400px;width:640px}#zone p{font-size:32px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}#zone p b{font-family:Unbounded;font-size:64px}
+#zone .b{height:26px;border-radius:13px;background:rgba(255,255,255,.18);margin-bottom:34px;overflow:hidden}#zone .b i{display:block;height:100%;border-radius:13px}#zone em{font-style:normal;font-size:28px;font-weight:600;color:#e6def5}
+#val .v{position:absolute;left:120px;font-size:96px}
+#where .t{position:absolute;left:120px;top:96px;font-size:72px}.st{position:absolute;top:262px;width:396px;height:560px;border-radius:36px;background:#fffaf6;color:#1d1440;overflow:hidden}.st.n{background:rgba(24,14,48,.62);color:#fff;border:4px dashed #cdbcff}
+.st b{position:absolute;left:32px;right:24px;top:400px;font-size:38px;line-height:1.12;letter-spacing:-.02em}.st u{position:absolute;left:32px;top:500px;font-size:26px;font-weight:600;color:#5d527f;text-decoration:none}.st.n u{color:#e6def5}.st .p{position:absolute;left:0;top:0;width:100%;height:366px;overflow:hidden;background:#2b1d4d}.st.n .p{background:none}
+#where .src{left:120px;right:auto;top:850px;font-size:28px;color:#fff}
+#where::before{content:'';position:absolute;inset:0;background:rgba(18,10,38,.42)}
+#end img{position:absolute;left:112px;top:250px;width:900px}#end .d{position:absolute;left:120px;top:520px;font-size:58px}#end .u{position:absolute;left:120px;top:632px;font-size:44px;font-weight:700}#end .k{position:absolute;left:120px;top:714px;font-size:30px;font-weight:600;color:#e6def5}
+#sub{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:rgba(18,11,36,.9);color:#fff;font-size:42px;font-weight:600;line-height:1.25;padding:14px 32px 17px;border-radius:20px;white-space:nowrap}
+</style>
+<canvas id=out></canvas><canvas id=dots width=1920 height=1080></canvas><div class=sh id=shade></div>
+<div class=ly id=night><div class=fact id=f1><div class="d big">1 in 300</div><div class=cap>people live with schizophrenia</div></div><div class=fact id=f2><div class="d big">4 in 5</div><div class=cap>relapsed within five years of a first episode</div></div><div class=src id=q1>Source: WHO fact sheet</div><div class=src id=q2>Source: Robinson et al., 1999 (81.9%)</div></div>
+<div class=ly id=c1><div class=h><div class=d data-s>GlowStick<br>Controller</div><div class=cap>Handheld motion controller</div></div></div>
+<div class=ly id=nav><div id=loop><span>Move</span><span>Measure</span><span>Understand</span><span>Reach out</span></div></div>
+<div class=ly id=c2><div class=h><div class=d data-s>Move</div><div class=cap>Swing left, up, right or down, on the beat. Sessions of 10 to 15 minutes.</div></div></div>
+<div class=ly id=c3><div class=h><div class=d data-s>Measure</div></div><div id=bm><div class=r><i style="background:#FF4FA3"></i>Heart rate</div><div class=r><i style="background:#4FE3FF"></i>Heart rate variability</div><div class=r><i style="background:#9b7bff"></i>Sleep</div><div class=r><i style="background:#FFC24B"></i>Activity</div></div>
+<div id=zone><p>Fixed tempo <b>41%</b></p><div class=b><i id=z1 style="background:#b9aedb"></i></div><p>Adaptive tempo <b>88%</b></p><div class=b><i id=z2 style="background:linear-gradient(90deg,#4FE3FF,#7C5CFF 50%,#FF4FA3)"></i></div><em>Session time in the target heart-rate zone.<br>Simulated, not measured in people.</em></div></div>
+<div class=ly id=c4><div class=h id=h4><div class=d data-s>Understand</div><div class=cap>Glimo shows how this week differs from your own usual.</div></div><div class=h id=h5><div class=d data-s>Reach out</div><div class=cap>You choose who sees what.</div></div><div class=src style="left:120px;right:auto">Simulated data. Not a diagnosis.</div></div>
+<div class=ly id=val><div class="d v" style="top:170px">Dignity</div><div class="d v" style="top:330px">Evidence</div><div class="d v" style="top:490px">Privacy</div><div class="d v" style="top:650px">A human in the loop</div></div>
+<div class=ly id=where><div class="d t" data-s>Where we are today</div>
+<div class=st style="left:120px"><div class=p><img src=assets/system.png style="position:absolute;height:340px;left:60px;top:14px"></div><b>Concept</b><u>Controller, dock and watch</u></div>
+<div class=st style="left:548px"><div class=p><canvas id=g2 style="position:absolute;height:366px;left:-127px"></canvas></div><b>Playable demo</b><u>In your browser</u></div>
+<div class=st style="left:976px"><div class=p><svg viewBox="0 0 396 366" width=396 height=366><path id=hr d="" fill=none stroke="#4FE3FF" stroke-width=7 stroke-linecap=round /><rect x=0 y=120 width=396 height=84 fill="#FF4FA3" opacity=.24 /><text x=32 y=104 fill="#ffd3e8" font-size=26 font-weight=600 font-family="Plus Jakarta Sans">Target zone</text></svg></div><b>Simulations</b><u>No people involved</u></div>
+<div class="st n" style="left:1404px"><div class=p style="display:flex;align-items:center;justify-content:center"><div class=d style="font-size:64px">Next</div></div><b>Ethics-approved pilot</b><u style="top:496px">Not started yet</u></div>
+<div class=src>GlowMotion supports care. It never replaces treatment.</div></div>
+<div class=ly id=end><img src=assets/logo-light.svg><div class=d data-s>Move with the light.</div><div class=u>glowmotion-id.web.app</div><div class=k>Play the demo today.</div></div>
+<div id=sub></div>
+<script src=vendor/gsap.min.js></script><script type=importmap>{"imports":{"three":"./w/vendor/three/three.module.min.js","three/addons/":"./w/vendor/three/addons/"}}</script>
+<script type=module>
+import {THREE,film,plane,tex,footage,P,mix,mix3,lmix,E,orbit} from './kit.js';
+import {$,$$,split,frame,show} from './lib.js';
+import {FOOT} from './switch.js';
+await Promise.all(['700 40px Unbounded','500 40px "Plus Jakarta Sans"','600 40px "Plus Jakarta Sans"','700 40px "Plus Jakarta Sans"'].map(f=>document.fonts.load(f)));
+const cues=await(await fetch('assets/cues.json')).json(),F=await film($('#out'),1920,1080,1.25);split();
+{let d='';for(let x=20;x<=376;x+=4){const u=(x-20)/356;d+=(d?'L':'M')+x+' '+(320-165*(1-Math.exp(-u*5))+9*Math.sin(u*22)).toFixed(1)}$('#hr').setAttribute('d',d)}
+const T={c1:7.0,c2:9.2,c3:11.4,z:13.35,c4:15.15,r:16.95,v:18.6,w:21.4,e:27.45};
+// ---- type: steady, never scaled ----
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});
+const rise=(q,t,d=.8)=>tl.fromTo($$(q+' i'),{yPercent:150},{yPercent:0,duration:d,stagger:.07},t),fade=(q,t,y=22,d=.7)=>tl.fromTo(q,{autoAlpha:0,y},{autoAlpha:1,y:0,duration:d},t),out=(q,t,d=.25)=>tl.to(q,{autoAlpha:0,duration:d,ease:'power2.in'},t);
+fade('#f1',.25);fade('#q1',.7);out('#f1',3.0,.35);out('#q1',3.0,.35);fade('#f2',3.75);fade('#q2',4.1);out('#f2',6.35);out('#q2',6.35);
+rise('#c1 .d',T.c1+.4,.6);fade('#c1 .cap',T.c1+.65,16,.5);out('#c1 .h',T.c2-.45);
+fade('#loop',T.c2+.25,-14);rise('#c2 .d',T.c2+.2);fade('#c2 .cap',T.c2+.4);out('#c2 .h',T.c3-.4);
+rise('#c3 .d',T.c3+.2);$$('.r').forEach((e,i)=>fade(e,T.c3+.45+i*.16));out('#bm',T.z-.25);fade('#zone',T.z);tl.fromTo('#z1',{width:'0%'},{width:'41.3%',duration:.9},T.z+.1).fromTo('#z2',{width:'0%'},{width:'88.3%',duration:1.0},T.z+.2);out('#zone',T.c4-.3);out('#c3 .h',T.c4-.3);
+rise('#h4 .d',T.c4+.2);fade('#h4 .cap',T.c4+.35);out('#h4',T.r-.38);rise('#h5 .d',T.r+.2);fade('#h5 .cap',T.r+.35);out('#h5',T.v-.25);fade('#c4 .src',T.c4+.4,0);out('#c4 .src',T.v-.25);out('#loop',T.v-.25);
+[18.75,19.4,20.0,20.6].forEach((t,i)=>fade($$('.v')[i],t,30,.6));$$('.v').forEach(e=>out(e,T.w-.2,.3));
+tl.fromTo('#where',{opacity:0},{opacity:1,duration:.4},T.w-.05);rise('#where .t',T.w+.15);$$('.st').forEach((e,i)=>fade(e,[21.85,22.75,24.2,25.45][i],50,.8));fade('#where .src',26.0,0);tl.to('#where',{opacity:0,duration:.35,ease:'power1.in'},T.e-.3);
+fade('#end img',27.95,20,.6);rise('#end .d',28.15,.6);fade('#end .u',28.4,16,.5);fade('#end .k',28.6,16,.5);tl.set({},{},30);
+// ---- 300 lanterns on a plane with its own slow camera; the same 300 become five groups ----
+const ctx=$('#dots').getContext('2d'),R=[];let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+for(let i=0;i<300;i++){const g=Math.floor(i/60),j=i%60,a=j*2.39996,r=11.8*Math.sqrt(j+.5);R.push({x:160+(i%30)*55.2,y:140+Math.floor(i/30)*52,X:300+g*330+Math.cos(a)*r,Y:380+Math.sin(a)*r,g,d:rnd(),p:rnd()*6.28})}
+const lit=160,hero=120; // hero: middle lantern of the third group, where the camera goes in
+function dots(t){const Z0=1+.035*t,k0=E.io(P(t,2.9,4.3)),zi=E.i(P(t,6.3,T.c1)),z=lmix(mix(Z0,1.0+.022*Math.max(0,t-3.2),k0),9,zi),A=R[lit],H=R[hero];
+  const f=[mix(A.x,960,k0),mix(A.y,400,k0)],fx=mix(f[0],H.X,E.o(P(zi,0,.12))),fy=mix(f[1],H.Y,E.o(P(zi,0,.12))),sx=mix(fx,960,E.s(P(zi,0,.7))),sy=mix(fy,540,E.s(P(zi,0,.7)));
+  const G0=ctx.createRadialGradient(960,1080,0,960,1080,1500);G0.addColorStop(0,'#5a3654');G0.addColorStop(.5,'#33224a');G0.addColorStop(1,'#1d1335');ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=G0;ctx.fillRect(0,0,1920,1080);ctx.setTransform(z,0,0,z,sx-fx*z,sy-fy*z);const col=(a,b,k)=>a.map((v,i)=>Math.round(mix(v,b[i],k)));
+  R.forEach((o,i)=>{const a=E.o(P(t,-.5+o.d*.5,.3+o.d*.6)),k=E.io(P(t,3.15+o.d*.35,4.2+o.d*.35)),x=mix(o.x,o.X,k),y=mix(o.y,o.Y,k)+2*Math.sin(t*1.2+o.p)*(i===hero?1-zi:1),L=E.s(P(t,.7,1.5)),is=i===lit,w=E.s(P(t,4.25+o.g*.26,4.75+o.g*.26))*(o.g<4);
+    let c=col([168,148,190],[255,196,110],Math.max(is?L*(1-k):0,w)),r=mix(8.5,8,k)+(is?L*(1-k)*9:0)+w*1.6;
+    if(is&&L*(1-k)>.02||w>.02){const q=Math.max(is?L*(1-k):0,w*.3),G=ctx.createRadialGradient(x,y,0,x,y,r*(is&&k<.5?6:3));G.addColorStop(0,`rgba(255,190,100,${.5*q})`);G.addColorStop(1,'rgba(255,190,100,0)');ctx.fillStyle=G;ctx.beginPath();ctx.arc(x,y,r*6,0,7);ctx.fill()}
+    ctx.fillStyle=`rgba(${c},${a*(w>.5||is?1:.8)*mix(1,.22,E.s(P(t,6.35,6.75)))})`;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()})}
+// ---- the sea world ----
+const SW=20.8,SH=11.7,screen=plane(SW,SH,.5),game=footage(FOOT.A);screen.material.uniforms.s.value=game.t;screen.position.set(0,11.3,-2);F.ui.add(screen);
+const PH=9,PW=PH*390/844,ph=async n=>{const p=plane(PW+.26,PH+.26,.72,.13);p.material.uniforms.s.value=await tex(`assets/shots/${n}.png`);F.ui.add(p);return p},home=await ph('home'),circ=await ph('circle');circ.renderOrder=1;home.renderOrder=2;
+const V=new THREE.Vector3(),wp=(o,x,y,z)=>{V.set(x,y,z);o.localToWorld(V);return[V.x,V.y,V.z]},ENV=new Map(),env=(o,k)=>{for(const n in o.M){const m=o.M[n];if(m&&m.envMapIntensity!==undefined){if(!ENV.has(m))ENV.set(m,m.envMapIntensity);m.envMapIntensity=ENV.get(m)*k}}};
+const noStick=o=>{o.stick.visible=o.dock.visible=false;env(o,1)},yes=o=>{o.stick.visible=o.dock.visible=true;env(o,1)};
+const tummy=o=>{let r=null;o.glimo.root.traverse(m=>{if(m.isMesh&&m.material.name==='glimo_tummy'&&!r)r=m});r.updateWorldMatrix(true,false);if(!r.geometry.boundingBox)r.geometry.computeBoundingBox();const c=r.geometry.boundingBox.getCenter(new THREE.Vector3()).applyMatrix4(r.matrixWorld);return[c.x,c.y,c.z]};
+// every scene: comes out of something close (.45 s), drifts slowly, goes into something close (.32 s)
+const inn=(t,a)=>E.o5(P(t,a,a+.75)),into=(t,b)=>E.i(P(t,b-.36,b)),base={warm:0,wake:1,ring:1,mist:.6,form:0,swing:0},hide=()=>{for(const p of F.ui.children)p.visible=false};
+const shots={
+  stick(t){hide();const k=inn(t,T.c1),x=into(t,T.c2),q=t-T.c1;return{u:.9,pulse:.4,ov:{...base,light:mix(mix(.5,1.15,E.s(k)),.4,x),dawn:.34,exposure:1.04,dim:.9},hook:yes,cam:()=>({...orbit(mix3([0,6.7,0],[0,5.3,0],k*(1-x)),[mix(-.16,.02,P(q,0,2.2))*(1-x),.03,1],lmix(lmix(.42,24.5,k)*(1-.042*q),.42,x)),fov:32,near:.02,shift:[-.16*k*(1-x),0]})}},
+  move(t){hide();screen.visible=true;const k=inn(t,T.c2),x=into(t,T.c3),q=t-T.c2;return{u:4,pulse:.4,ov:{...base,light:.6,dawn:.36,watch:0,back:1,dim:.8},hook:noStick,cam:()=>({...orbit([0,11.3-1.2*k*(1-x),-2],[.14*k*(1-x),.02,1],lmix(lmix(5,46,k)*(1-.034*q),3.2,x)),fov:32,near:.05,shift:[-.185*k*(1-x),0]})}},
+  watch(t){hide();const k=inn(t,T.c3),x=into(t,T.c4),q=t-T.c3,h=((t-11.75)/.625)%1,hb=t>11.75?Math.exp(-h*7):0;return{u:4.5,pulse:.4,ov:{...base,light:.9,watch:1,dawn:.38,dim:.55},hook:yes,after:o=>o.watch.root.scale.multiplyScalar(1+.010*hb),cam:o=>{const c=wp(o.watch.root,0,0,.04),w=wp(o.watch.root,0,-.168,.05),z=Math.min(1,(1-k)+x);return{...orbit(mix3(c,w,x),mix3([mix(.17,.07,P(q,0,3.7)),.03,1],[-.3,.06,1],z),lmix(lmix(2.2,17.4,k)*(1-.034*q),1.7,x)),fov:32,near:.05,shift:[-.18*k*(1-x),0]}}}},
+  glimo(t){hide();const k=inn(t,T.c4),x=into(t,T.r),q=t-T.c4;return{u:5.5,pulse:.4,bp:t*1.33,ov:{...base,light:.9,glimo:1,dawn:.42,dim:.6},hook:noStick,after:o=>{o.glimo.tummy.emissiveIntensity*=mix(1,.45,E.s(x))},cam:o=>{const m=tummy(o),c=[m[0],m[1]+.55,m[2]-1];return{...orbit(mix3(c,m,Math.max(E.o(x),1-k)),[mix(-.22,-.06,P(q,0,1.8)),.03,1],lmix(lmix(1.1,14.4,k)*(1-.04*q),.8,x)),fov:32,near:.05,shift:[-.18*k*(1-x),0]}}}},
+  reach(t){hide();const k=inn(t,T.r),q=t-T.r,z=24,cy=6,sp=E.io(P(t,T.r+.1,T.r+.9)),py=y=>cy+PH*(.5-y/2532);for(const[p,x,y,zz,ry]of[[home,-2.45*sp,cy,z,.14*sp],[circ,2.45*sp,cy-.3,z-1,-.16*sp]]){p.visible=true;p.position.set(x,y,zz);p.rotation.set(0,ry,0);p.material.uniforms.a.value=1-P(t,T.v-.15,T.v+.35)}
+    return{u:5.2,pulse:.4,ov:{...base,light:.5,glimo:0,watch:0,dawn:.44,dim:.6,exposure:.96},hook:noStick,cam:()=>({...orbit(mix3([0,py(769),z],[0,cy-.35,z],k),[.08*k,.02,1],lmix(.95,22.5,k)*(1+.035*q)),fov:32,near:.05,shift:[-.2*k,0]})}},
+  values(t){hide();const q=t-T.v;return{u:.9,pulse:.4,ov:{...base,light:1.15,dawn:.5,dim:.8,exposure:1},hook:yes,cam:()=>({...orbit([0,6.4,0],[mix(.22,.10,P(q,0,3)),.035,1],27*(1+.05*q)),fov:32,shift:[-.2,0]})}},
+  where(t){hide();const q=t-T.w;return{u:.9,pulse:.3,ov:{...base,light:.8,dawn:.55,dim:.7,exposure:.95},hook:yes,cam:()=>({...orbit([0,6.4,0],[mix(.10,-.06,P(q,0,6)),.035,1],34*(1-.03*q)),fov:32})}},
+  many(t){hide();const k=E.io(P(t,T.e-.25,29.3)),q=Math.max(0,t-29.3);return{u:.9,pulse:.3,ov:{...base,light:mix(.25,1.3,E.o(P(k,.2,.7))),wake:mix(1,1.4,k),dawn:mix(.5,.20,k),mist:mix(.5,.2,k),fog:mix(.6,.3,k),exposure:mix(1,1.22,k),dim:mix(1,2,k)},hook:yes,cam:o=>({...orbit(mix3([0,6.6,0],[-9,-2,-20],E.i(k)),[mix(0,.10,k),mix(.02,.50,E.s(k)),1],lmix(.5,150,k)*(1+.03*q)),fov:32,near:.02,shift:[-.12*E.s(k),0]})}}
+};
+const seq=[['stick',T.c1],['move',T.c2],['watch',T.c3],['glimo',T.c4],['reach',T.r],['values',T.v],['where',T.w],['many',T.e-.25]],DISS={values:.5,where:.6,many:.35};
+const pick=t=>{let i=0;while(i<seq.length-1&&t>=seq[i+1][1])i++;return i};
+const FAST=[[T.c1,T.c1+.5,12]];for(const c of[T.c2,T.c3,T.c4,T.r])FAST.push([c-.34,c+.45,14]);FAST.push([T.e+.1,29.0,8]);
+window.seek=async t=>{t=Math.min(t,29.99);tl.seek(t+1e-4,false);const on=(a,b)=>t>=a-1e-4&&t<b-1e-4;
+  const D=$('#dots');show(D,t<T.c1+.34);D.style.opacity=1-P(t,T.c1-.02,T.c1+.34);if(t<T.c1+.34)dots(t);
+  show($('#night'),on(0,T.c1));show($('#c1'),on(T.c1,T.c2));show($('#nav'),on(T.c2,T.v));show($('#c2'),on(T.c2,T.c3));show($('#c3'),on(T.c3,T.c4));show($('#c4'),on(T.c4,T.v));show($('#val'),on(T.v,T.w+.15));show($('#where'),on(T.w-.05,T.e+.1));show($('#end'),on(27.9,31));
+  const S=$('#shade');show(S,t>T.c1);S.style.opacity=t<T.w?P(t,T.c1+.3,T.c1+.8):t<T.e?1-P(t,T.w,T.w+.4):P(t,27.7,28.3)*1.0;
+  $$('#loop span').forEach((e,i)=>{const s=[T.c2,T.c3,T.c4,T.r],k=P(t,s[i]-.1,s[i]+.2)*(i<3?1-P(t,s[i+1]-.1,s[i+1]+.2):1);e.style.color=`rgba(255,${Math.round(mix(255,150,k))},${Math.round(mix(255,205,k))},${mix(.62,1,k)})`});
+  if(t>=T.c1-.1){if(on(T.c2-.05,T.c3+.05))await game.at(Math.round(Math.max(0,t-T.c2)*30));
+    const i=pick(t),[n,a]=seq[i],d=DISS[n];
+    if(d&&t<a+d)await F.mixed(t+1e-4,shots[seq[i-1][0]],shots[n],E.s(P(t,a,a+d)));
+    else await F.render(t+1e-4,tt=>shots[seq[pick(tt)][0]](tt),(FAST.find(f=>t>=f[0]&&t<=f[1])||[0,0,1])[2])}
+  if(on(T.w-.1,T.e+.2))await frame($('#g2'),FOOT.A,Math.round((t-T.w)*30)%125);
+  const c=cues.find(c=>t>=c[0]&&t<c[1]),b=$('#sub');show(b,!!c);if(c)b.textContent=c[2];
+};
+window.film=F;for(const t of[0,8,10,12,16,17.5,20,24,28.5])await window.seek(t);window.ready=true;
+</script>

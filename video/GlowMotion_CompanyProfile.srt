@@ -1,0 +1,47 @@
+1
+00:00:00,350 --> 00:00:03,260
+About one in three hundred people live with schizophrenia.
+
+2
+00:00:03,300 --> 00:00:04,521
+After a first episode,
+
+3
+00:00:04,561 --> 00:00:06,968
+four in five relapsed within five years.
+
+4
+00:00:07,050 --> 00:00:09,044
+GlowMotion adds movement to care:
+
+5
+00:00:09,183 --> 00:00:11,360
+swing the light stick controller to the beat.
+
+6
+00:00:11,400 --> 00:00:15,160
+A smartwatch tracks digital biomarkers, and the tempo follows.
+
+7
+00:00:15,200 --> 00:00:16,720
+With consent, Glimo, our AI,
+
+8
+00:00:16,760 --> 00:00:18,660
+shares what differs from your usual.
+
+9
+00:00:18,700 --> 00:00:21,490
+Dignity, evidence, privacy, a human in the loop.
+
+10
+00:00:21,530 --> 00:00:25,430
+Today: a concept, a playable demo, and simulations.
+
+11
+00:00:25,470 --> 00:00:27,960
+Next: an ethics-approved pilot.
+
+12
+00:00:28,000 --> 00:00:29,191
+Move with us.

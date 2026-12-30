@@ -1,0 +1,1 @@
+Coach module ready. API: README.md. Checks: node web/play/js/dancer/test.mjs, viewer test.html

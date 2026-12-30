@@ -1,0 +1,27 @@
+# Build output and caches
+dist/
+.firebase/
+node_modules/
+__pycache__/
+*.log
+.env*
+print/_gen/
+
+# Large video working files (web versions of the videos are kept)
+video/build/
+video/archive/
+video/audio/
+video/src/assets/
+video/*.mp4
+!video/*_web.mp4
+
+# Third-party material that is not ours to share
+guidelines/
+brand/official/
+brand/reference/
+print/assets/src_logos/
+print/assets/logo_*
+
+# Internal notes and files with personal metadata
+SPEC.md
+*.docx

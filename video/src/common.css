@@ -1,0 +1,11 @@
+@font-face{font-family:Unbounded;src:url(assets/Unbounded.ttf);font-weight:200 900}
+@font-face{font-family:"Plus Jakarta Sans";src:url(assets/PlusJakartaSans.ttf);font-weight:200 800}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0A0718;color:#fff;font-family:"Plus Jakarta Sans",sans-serif;-webkit-font-smoothing:antialiased}
+canvas#gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.sc{position:absolute;inset:0;visibility:hidden}
+.d{font-family:Unbounded;font-weight:700;letter-spacing:-.035em;line-height:1.04}
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .06em .22em;margin:-.12em -.06em -.22em}
+.m>i{display:inline-block;font-style:normal;will-change:transform}
+.cap{font-size:34px;font-weight:500;line-height:1.35;color:#d9d4ef}
+.tag{font-size:24px;font-weight:600;color:#B9B2D6}
