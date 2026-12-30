@@ -30,6 +30,10 @@ Open `./?demo=1`. A hands-free tour runs once: Home, check-in, Biomarkers with c
 - `js/assistant.js`: fixed rules on the device, no AI model and no network. Crisis wording is checked first and always shows human help.
 - Web Bluetooth (Play tab) reads the standard `heart_rate` service from a real watch after a tap. That reading is labelled live and is never stored. Needs https and a supporting browser.
 
+## Screen sizes and full screen
+- The app fills the window at every size: one column on phones and upright tablets, two columns from 720 px wide in landscape. The bottom bar stays on all of them.
+- `js/full.js` turns on browser full screen at the first tap, click or key press, because browsers do not allow it on load. Leaving full screen is remembered. The button in the top bar (Settings on phones) switches it. iPhone browsers have no such function; installed to the home screen, the app opens without the browser.
+
 ## Effects (sound, wiggle, shake)
 - `js/gmfx.js` is an unchanged copy of `brand/fx/gmfx.js`. Do not edit it here. `js/juice.js` holds the app's own rules and extras: tab splash, number shimmer, warp into the game.
 - Full or Calm, and mute, sit in the top bar on every tab and share `localStorage` `gm.fx` with the site and game. Choosing Reduce motion also chooses Calm.

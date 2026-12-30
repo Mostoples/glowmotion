@@ -3,7 +3,7 @@
   "short_name": "GlowMotion",
   "description": "Light stick sessions, digital biomarkers and the people you choose. Design demonstration with simulated data.",
   "id": "./", "start_url": "./", "scope": "./",
-  "display": "standalone", "orientation": "portrait", "lang": "en",
+  "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "any", "lang": "en",
   "background_color": "#0A0718", "theme_color": "#0A0718",
   "categories": ["health", "lifestyle"],
   "icons": [

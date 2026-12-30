@@ -1,8 +1,8 @@
 // Offline shell. Scope is this folder only. Network first, so an update is never stuck behind the cache.
-const V = 'glowmotion-app-2';
+const V = 'glowmotion-app-3';
 const SHELL = ['./', './css/app.css', './manifest.webmanifest', './fonts/Unbounded.woff2', './fonts/PlusJakartaSans.woff2',
   './icons/icon.svg', './icons/mark.svg', './icons/icon-192.png', './vendor/three.module.min.js',
-  ...['main', 'store', 'data', 'light', 'stick', 'charts', 'assistant', 'art', 'demo', 'gmfx', 'juice'].map((f) => `./js/${f}.js`)];
+  ...['main', 'store', 'data', 'light', 'stick', 'charts', 'assistant', 'art', 'demo', 'gmfx', 'juice', 'full'].map((f) => `./js/${f}.js`)];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('glowmotion-app-') && k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
